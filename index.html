@@ -234,11 +234,12 @@
       }
     }
 
-    /* 📱 移动端全面对齐消费端顶级原生美学 (覆盖 900px 以下所有设备) */
+    /* 📱 移动端 100% 对齐消费端（图2）顶级原生 App 视觉体系 */
     @media (max-width: 900px) {
-      /* 1. 视窗安全底垫 (彻底适配 iOS Home Bar 手势条) */
+      /* 1. 全局视窗与贴底 TabBar 避让 */
       body {
-        padding: 10px 10px calc(88px + env(safe-area-inset-bottom, 20px)) !important;
+        padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 16px)) !important;
+        background: #f1f5f9 !important;
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         user-select: none;
@@ -249,17 +250,10 @@
         user-select: auto !important;
       }
 
-      /* 2. 隐藏桌面端冗余 toolbar */
-      .toolbar {
-        display: none !important;
-      }
+      .toolbar { display: none !important; }
+      .mobile-floating-elevator { display: none !important; }
 
-      /* 3. 彻底铲除右下角恶性穿模的旧浮动电梯按钮 */
-      .mobile-floating-elevator {
-        display: none !important;
-      }
-
-      /* 4. 👑 完美对齐图2：大气通透的翡翠极光品牌主轴横幅 */
+      /* 2. 👑 顶部翡翠极光横幅（图2同款大气尊贵质感） */
       .header {
         position: relative !important;
         padding: 24px 16px 20px !important;
@@ -279,9 +273,7 @@
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
-        justify-content: center !important;
         padding: 0 !important;
-        max-width: 100% !important;
       }
       .logo-wrapper {
         min-height: 60px !important;
@@ -299,15 +291,7 @@
       .company-logo {
         max-height: 70px !important;
         max-width: 240px !important;
-        width: auto !important;
-        height: auto !important;
         display: block !important;
-      }
-      .brand-title-wrap {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 4px !important;
       }
       .company-name {
         font-size: 24px !important;
@@ -324,11 +308,10 @@
         background: linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f59e0b 100%) !important;
         -webkit-background-clip: text !important;
         -webkit-text-fill-color: transparent !important;
-        margin-top: 2px !important;
+        margin-top: 3px !important;
         white-space: nowrap !important;
       }
-      .company-slogan::before,
-      .company-slogan::after {
+      .company-slogan::before, .company-slogan::after {
         content: '';
         display: inline-block;
         width: 20px;
@@ -345,7 +328,7 @@
         background: linear-gradient(90deg, #fde047, transparent);
       }
 
-      /* 5. 纤细进度胶囊与折叠规则条 */
+      /* 3. 消灭中间碎裂感：精炼进度条与规则条 */
       .mobile-progress-capsule {
         display: flex;
         align-items: center;
@@ -353,88 +336,42 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 12px;
-        padding: 7px 14px;
-        margin-bottom: 10px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        padding: 6px 12px;
+        margin-bottom: 8px;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
       }
       .mobile-progress-capsule .progress-wrap {
         width: 100%;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 700;
         color: var(--text-main);
       }
       .mobile-progress-capsule .progress-bar-bg {
-        width: 110px;
-        height: 6px;
+        width: 95px;
+        height: 5px;
       }
 
       .mobile-rules-bar {
-        margin-bottom: 10px !important;
+        margin-bottom: 8px !important;
+        padding: 8px 12px !important;
+        font-size: 12px !important;
       }
 
-      /* 6. 吸顶分段 TabBar (双模极速切换) */
+      /* 核心：中间笨重的吸顶分段 Tab 彻底隐去，全面由图2底部导航接管！ */
       .mobile-admin-tab-wrap {
-        display: block;
-        position: sticky;
-        top: 6px;
-        z-index: 850;
-        margin-bottom: 12px;
-      }
-      .mobile-admin-tab-bar {
-        display: flex;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(16, 185, 129, 0.3);
-        border-radius: 14px;
-        padding: 4px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-        gap: 6px;
-      }
-      .mobile-admin-tab-btn {
-        flex: 1;
-        border: none;
-        background: transparent;
-        padding: 8px;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: 700;
-        color: #64748b;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        -webkit-tap-highlight-color: transparent;
-      }
-      .mobile-admin-tab-btn.active {
-        background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
-        color: #ffffff;
-        box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25);
-      }
-      .mobile-admin-tab-badge {
-        font-size: 10.5px;
-        font-weight: 800;
-        padding: 1px 6px;
-        border-radius: 99px;
-        background: rgba(16, 185, 129, 0.16);
-        color: #047857;
-      }
-      .mobile-admin-tab-btn.active .mobile-admin-tab-badge {
-        background: rgba(253, 224, 71, 0.25);
-        color: #fde047;
+        display: none !important;
       }
 
+      /* 4. 视窗面板切换互斥 */
       .mobile-panel-schedule.is-tab-hidden,
       .mobile-panel-leaderboard.is-tab-hidden {
         display: none !important;
       }
 
-      /* 7. ⚽ 对齐图2：职业体育转播级对阵单行流 */
+      /* 5. ⚽ 图2标准：职业体育转播单行流对决 */
       #scheduleTable { display: none !important; }
       .mobile-schedule-list {
         display: flex !important;
@@ -444,39 +381,38 @@
       .mobile-round-card {
         background: #ffffff !important;
         border: 1px solid #e2e8f0 !important;
-        border-radius: 16px !important;
+        border-radius: 14px !important;
         padding: 12px 14px !important;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
       }
       .mobile-round-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
         padding-bottom: 6px;
         border-bottom: 1px solid #f1f5f9;
       }
       .mobile-round-badge {
-        background: #e2e8f0;
+        background: #f1f5f9;
         color: #334155;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 800;
         padding: 2px 8px;
         border-radius: 6px;
       }
       .mobile-round-rest {
-        font-size: 11.5px;
+        font-size: 11px;
         color: var(--text-muted);
         font-weight: 600;
       }
 
-      /* 极简 1px 底线单行流水对决项 */
       .mobile-match-item {
         background: transparent !important;
         border: none !important;
-        border-bottom: 1px solid #f1f5f9 !important;
+        border-bottom: 1px solid #f8fafc !important;
         border-radius: 0 !important;
-        padding: 10px 4px !important;
+        padding: 8px 2px !important;
         margin-bottom: 0 !important;
         display: flex !important;
         flex-direction: row !important;
@@ -487,8 +423,6 @@
       .mobile-match-item:last-child {
         border-bottom: none !important;
       }
-
-      /* 对阵双方三段式舒展排列 */
       .mobile-match-top-row {
         display: flex !important;
         align-items: center !important;
@@ -497,15 +431,13 @@
         gap: 6px !important;
       }
       .mobile-match-tag {
-        font-size: 10.5px !important;
+        font-size: 10px !important;
         font-weight: 800 !important;
-        padding: 1px 6px !important;
+        padding: 1px 5px !important;
         border-radius: 4px !important;
-        white-space: nowrap !important;
       }
       .court-1 .mobile-match-tag { background: #dcfce7; color: #15803d; }
       .court-2 .mobile-match-tag { background: #e0f2fe; color: #0369a1; }
-
       .mobile-team-name {
         font-size: 13px !important;
         font-weight: 700 !important;
@@ -514,21 +446,19 @@
         overflow: hidden !important;
         text-overflow: ellipsis !important;
       }
-      .mobile-team-name.win { color: #047857 !important; font-weight: 800 !important; }
+      .mobile-team-name.win { color: #059669 !important; font-weight: 800 !important; }
       .mobile-vs-badge {
-        font-size: 10.5px !important;
+        font-size: 10px !important;
         font-weight: 900 !important;
         color: #f59e0b !important;
         margin: 0 2px !important;
       }
 
-      /* 右侧执裁比分录入胶囊 */
       .mobile-match-bottom-row {
         display: flex !important;
         align-items: center !important;
         border-top: none !important;
         padding-top: 0 !important;
-        margin-left: 6px !important;
       }
       .mobile-score-box {
         display: inline-flex !important;
@@ -541,113 +471,94 @@
       }
       .mobile-score-input {
         width: 32px !important;
-        height: 26px !important;
+        height: 24px !important;
         font-size: 13px !important;
         font-weight: 800 !important;
       }
-      .mobile-score-colon {
-        font-size: 12px !important;
-      }
 
-      /* 8. 📱 弹窗全域升维为 iOS 底部半屏抽屉 (Bottom Sheet) */
-      .modal-overlay {
-        align-items: flex-end !important;
-        padding: 0 !important;
-        background: rgba(15, 23, 42, 0.6) !important;
-      }
-      .modal-box {
-        max-width: 100% !important;
-        max-height: 86vh !important;
-        border-radius: 22px 22px 0 0 !important;
-        box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.3) !important;
-        animation: slideUpBottomSheet 0.28s cubic-bezier(0.32, 1, 0.32, 1) !important;
-        position: relative;
-        padding-top: 8px;
-      }
-      .modal-box::before {
-        content: '';
-        display: block;
-        width: 38px;
-        height: 4.5px;
-        background: #cbd5e1;
-        border-radius: 99px;
-        margin: 4px auto 8px;
-      }
-      .modal-header {
-        border-radius: 14px 14px 0 0;
-        padding: 12px 18px !important;
-      }
-      .modal-body {
-        padding: 16px 18px 24px !important;
-      }
-      .modal-footer {
-        padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 10px)) !important;
-      }
-
-      @keyframes slideUpBottomSheet {
-        from { transform: translateY(100%); }
-        to { transform: translateY(0); }
-      }
-
-      /* 9. 📱 底部高定微晶悬浮中岛 Dock (纯净居中 · 杜绝遮挡) */
+      /* 6. 🏆 核心高光：100% 对齐图2红框所示【贴底原生微晶 TabBar】 */
       .mobile-floating-dock {
-        display: flex;
-        position: fixed;
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 900;
-        align-items: center;
-        gap: 6px;
-        background: rgba(15, 23, 42, 0.94);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 99px;
-        padding: 6px 14px;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-        max-width: 94vw;
+        display: flex !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        transform: none !important;
+        border-radius: 0 !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border: none !important;
+        border-top: 1px solid rgba(226, 232, 240, 0.85) !important;
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05) !important;
+        padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 12px)) !important;
+        justify-content: space-around !important;
+        z-index: 1000 !important;
       }
       .dock-btn {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        background: transparent;
-        border: none;
-        color: #f1f5f9;
-        padding: 4px 10px;
-        border-radius: 12px;
-        cursor: pointer;
-        font-size: 11px;
-        font-weight: 700;
-        white-space: nowrap;
-        transition: transform 0.16s ease;
-        -webkit-tap-highlight-color: transparent;
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        background: transparent !important;
+        border: none !important;
+        color: #64748b !important;
+        padding: 2px 0 !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+        transition: all 0.18s ease !important;
+        -webkit-tap-highlight-color: transparent !important;
       }
       .dock-btn:active {
-        transform: scale(0.9);
-        background: rgba(255, 255, 255, 0.14);
+        transform: scale(0.92) !important;
       }
       .dock-btn .dock-icon {
-        font-size: 17px;
-        line-height: 1.1;
+        font-size: 20px !important;
+        line-height: 1 !important;
       }
+      /* 选中的活跃 Tab（图2原版绿色高亮 + 加粗） */
+      .dock-btn.active,
       .dock-btn.highlight {
-        color: #34d399;
+        color: #059669 !important;
+        font-weight: 800 !important;
+      }
+      .dock-btn.active .dock-icon {
+        filter: drop-shadow(0 2px 4px rgba(5, 150, 105, 0.3));
+      }
+
+      /* 底部菜单向上纯白微晶弹出 */
+      .mobile-floating-dock .dropdown {
+        position: static !important;
       }
       .mobile-floating-dock .dropdown-menu {
         top: auto !important;
-        bottom: calc(100% + 14px) !important;
-        right: -10px !important;
+        bottom: calc(100% + 8px) !important;
+        right: 12px !important;
         left: auto !important;
-        min-width: 215px;
-        border-radius: 16px;
-        box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.45);
-        background: rgba(15, 23, 42, 0.96);
-        backdrop-filter: blur(24px);
-        border: 1px solid rgba(52, 211, 153, 0.3);
+        min-width: 205px !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        backdrop-filter: blur(20px) !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 14px !important;
+        box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12) !important;
+      }
+      .mobile-floating-dock .dropdown-item {
+        color: #334155 !important;
+        font-size: 12.5px !important;
+        padding: 9px 12px !important;
+      }
+      .mobile-floating-dock .dropdown-item:hover,
+      .mobile-floating-dock .dropdown-item:active {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+      }
+      .mobile-floating-dock .dropdown-divider {
+        background: #e2e8f0 !important;
       }
     }
 
@@ -2681,56 +2592,50 @@
   </div>
 </div>
 
-<!-- 📱 方案 A：移动端底部悬浮微晶操作中岛 (iOS Floating Island Dock · 原生App质感) -->
+<!-- 📱 对齐图2：移动端原生贴底微晶四大金刚导航栏 (Bottom TabBar) -->
 <div class="mobile-floating-dock admin-only">
-  <button type="button" class="dock-btn highlight" onclick="openSmartScheduleModal()">
-    <span class="dock-icon">⚡</span>
-    <span>排阵</span>
+  <!-- Tab 1: 赛程执法 (默认选中) -->
+  <button type="button" class="dock-btn active" id="dockBtnSchedule" onclick="switchAdminMobileTab('schedule', true)">
+    <span class="dock-icon">⏱️</span>
+    <span>赛程安排</span>
   </button>
+
+  <!-- Tab 2: 积分榜 -->
+  <button type="button" class="dock-btn" id="dockBtnLeaderboard" onclick="switchAdminMobileTab('leaderboard', true)">
+    <span class="dock-icon">🏆</span>
+    <span>实时榜单</span>
+  </button>
+
+  <!-- Tab 3: 智能排阵 -->
+  <button type="button" class="dock-btn" onclick="openSmartScheduleModal()">
+    <span class="dock-icon">⚡</span>
+    <span>智能排阵</span>
+  </button>
+
+  <!-- Tab 4: 战报海报 -->
   <button type="button" class="dock-btn" onclick="safeExportBattlePoster()">
     <span class="dock-icon">📸</span>
-    <span>战报</span>
-  </button>
-  <button type="button" class="dock-btn" onclick="openAaModal()">
-    <span class="dock-icon">💰</span>
-    <span>结算</span>
+    <span>战报海报</span>
   </button>
 
-  <!-- 底部微晶上拉菜单 ①：物料 -->
-  <div class="dropdown" onclick="toggleDropdown(this)">
-    <button type="button" class="dock-btn">
-      <span class="dock-icon">📤</span>
-      <span>物料 ▾</span>
-    </button>
-    <div class="dropdown-menu">
-      <button class="dropdown-item" onclick="openSignupModal()">📢 发起报名接龙</button>
-      <button class="dropdown-item" onclick="openExportScheduleModal()">📋 复制对阵文本</button>
-      <button class="dropdown-item" onclick="safeExportScheduleText()">🖼️ 秩序册打印单</button>
-      <button class="dropdown-item" onclick="exportReadOnlyHtml()">🔒 导出防篡改版</button>
-      <button class="dropdown-item" style="color: #38bdf8;" onclick="exportPureScheduleHtml()">📱 选手电子赛程</button>
-      <button class="dropdown-item" style="color: #34d399;" onclick="exportMatchResultHtml()">🏆 完赛战报比分</button>
-      <button class="dropdown-item" onclick="triggerPosterBgUpload()">🎨 更换战报底图</button>
-      <button class="dropdown-item" style="color: #34d399;" onclick="triggerPosterQrUpload()">📱 更换战报扫码</button>
-      <div class="dropdown-divider"></div>
-      <button class="dropdown-item" onclick="window.print()">🖨️ 打印为PDF</button>
-    </div>
-  </div>
-
-  <!-- 底部微晶上拉菜单 ②：设置 -->
+  <!-- Tab 5: 赛务工具与设置 ▾ -->
   <div class="dropdown" onclick="toggleDropdown(this)">
     <button type="button" class="dock-btn">
       <span class="dock-icon">⚙️</span>
-      <span>设置 ▾</span>
+      <span>赛务 ▾</span>
     </button>
     <div class="dropdown-menu">
+      <button class="dropdown-item" onclick="openAaModal()">💰 费用 AA 结算</button>
+      <button class="dropdown-item" onclick="openSignupModal()">📢 发起报名接龙</button>
+      <button class="dropdown-item" onclick="openExportScheduleModal()">📋 复制对阵文本</button>
+      <button class="dropdown-item" onclick="safeExportScheduleText()">🖼️ 秩序册打印单</button>
+      <button class="dropdown-item" style="color: #0284c7; font-weight:700;" onclick="exportPureScheduleHtml()">📱 选手电子赛程</button>
+      <button class="dropdown-item" style="color: #059669; font-weight:700;" onclick="exportMatchResultHtml()">🏆 完赛战报比分</button>
       <button class="dropdown-item" onclick="openRulesModal()">⚙️ 规则让分配置</button>
-      <button class="dropdown-item" onclick="triggerHeaderBgUpload()">🎨 更换横幅背景</button>
-      <button class="dropdown-item" onclick="toggleEdit()">✏️ 进入编辑模式</button>
       <button class="dropdown-item" onclick="exportTournamentDataJson()">💾 备份赛事存档</button>
       <button class="dropdown-item" onclick="document.getElementById('jsonFileInput').click()">📂 恢复赛事存档</button>
       <div class="dropdown-divider"></div>
-      <button class="dropdown-item" style="color: #fca5a5;" onclick="safeAction('清空比分', clearAllScores)">🧹 清空本期比分</button>
-      <button class="dropdown-item" style="color: #ef4444;" onclick="resetData()">🔄 重置全部数据</button>
+      <button class="dropdown-item" style="color: #dc2626;" onclick="safeAction('清空比分', clearAllScores)">🧹 清空本期比分</button>
     </div>
   </div>
 </div>
@@ -4284,10 +4189,16 @@
 
     const btnSchedule = document.getElementById('adminTabBtnSchedule');
     const btnLeaderboard = document.getElementById('adminTabBtnLeaderboard');
+    const dockBtnSchedule = document.getElementById('dockBtnSchedule');
+    const dockBtnLeaderboard = document.getElementById('dockBtnLeaderboard');
     const panelSchedule = document.getElementById('scheduleCardWrap');
     const panelLeaderboard = document.getElementById('leaderboardCardWrap');
 
-    // 1. 顶部 Tab 按钮微晶激活态
+    // 1. 底部贴底 TabBar 激活态与图2完全对齐
+    if (dockBtnSchedule && dockBtnLeaderboard) {
+      dockBtnSchedule.classList.toggle('active', isSchedule);
+      dockBtnLeaderboard.classList.toggle('active', !isSchedule);
+    }
     if (btnSchedule && btnLeaderboard) {
       btnSchedule.classList.toggle('active', isSchedule);
       btnLeaderboard.classList.toggle('active', !isSchedule);
