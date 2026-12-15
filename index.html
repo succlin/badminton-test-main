@@ -226,7 +226,7 @@
       display: none; /* 桌面端隐藏 */
     }
 
-    /* 🖥️ 桌面端宽屏自适应防护 (双面板完整并存，不被手机端 Tab 互斥类阻断) */
+    /* 🖥️ 桌面端宽屏自适应防护 (双面板完整并存) */
     @media (min-width: 901px) {
       .mobile-panel-schedule,
       .mobile-panel-leaderboard {
@@ -234,87 +234,128 @@
       }
     }
 
-    /* 📱 移动端顶级原生 App 化视界控制器 (覆盖 900px 以下主流手机) */
+    /* 📱 移动端全面对齐消费端顶级原生美学 (覆盖 900px 以下所有设备) */
     @media (max-width: 900px) {
       /* 1. 视窗安全底垫 (彻底适配 iOS Home Bar 手势条) */
       body {
-        padding: 8px 10px calc(92px + env(safe-area-inset-bottom, 20px)) !important;
+        padding: 10px 10px calc(88px + env(safe-area-inset-bottom, 20px)) !important;
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         user-select: none;
       }
 
-      /* 输入框解除禁止选择，保证自然输入 */
       input, textarea {
         -webkit-user-select: auto !important;
         user-select: auto !important;
       }
 
-      /* 2. 隐藏 PC 端冗余 toolbar */
+      /* 2. 隐藏桌面端冗余 toolbar */
       .toolbar {
         display: none !important;
       }
 
-      /* 3. 👑 顶部横幅极致轻量化：蜕变为 52px 原生灵动微晶 App-Bar */
-      .header {
-        padding: 8px 14px !important;
-        border-radius: 14px !important;
-        margin-bottom: 8px !important;
-        box-shadow: 0 4px 14px rgba(2, 44, 34, 0.25) !important;
+      /* 3. 彻底铲除右下角恶性穿模的旧浮动电梯按钮 */
+      .mobile-floating-elevator {
+        display: none !important;
       }
-      .header::before { display: none; }
+
+      /* 4. 👑 完美对齐图2：大气通透的翡翠极光品牌主轴横幅 */
+      .header {
+        position: relative !important;
+        padding: 24px 16px 20px !important;
+        border-radius: 20px !important;
+        margin-bottom: 12px !important;
+        background: radial-gradient(120% 120% at 50% 15%, #065f46 0%, #042f2e 65%, #022c22 100%) !important;
+        border: 1px solid rgba(16, 185, 129, 0.35) !important;
+        box-shadow: 0 10px 28px -5px rgba(2, 44, 34, 0.45) !important;
+      }
       .header-inner {
-        flex-direction: row !important;
-        justify-content: space-between !important;
+        flex-direction: column !important;
         align-items: center !important;
+        justify-content: center !important;
         width: 100%;
       }
       .brand-section {
-        flex-direction: row !important;
+        display: flex !important;
+        flex-direction: column !important;
         align-items: center !important;
+        justify-content: center !important;
         padding: 0 !important;
-        gap: 8px;
-        max-width: 72% !important;
+        max-width: 100% !important;
       }
       .logo-wrapper {
-        min-height: unset !important;
-        max-height: 34px !important;
-        min-width: unset !important;
-        padding: 2px 6px !important;
-        margin-bottom: 0 !important;
-        border-radius: 8px !important;
-        animation: none !important;
+        min-height: 60px !important;
+        max-height: 80px !important;
+        max-width: 260px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 6px 14px !important;
+        margin-bottom: 8px !important;
+        border-radius: 14px !important;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 80%) !important;
+        animation: logoBreathingGlow 3.6s infinite ease-in-out !important;
       }
       .company-logo {
-        max-height: 28px !important;
-        max-width: 85px !important;
+        max-height: 70px !important;
+        max-width: 240px !important;
+        width: auto !important;
+        height: auto !important;
+        display: block !important;
       }
       .brand-title-wrap {
-        align-items: flex-start !important;
-        gap: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 4px !important;
       }
       .company-name {
-        font-size: 16px !important;
-        letter-spacing: 1px !important;
-        line-height: 1.2 !important;
+        font-size: 24px !important;
+        font-weight: 900 !important;
+        letter-spacing: 3px !important;
+        color: #ffffff !important;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(52, 211, 153, 0.35) !important;
       }
       .company-slogan {
-        display: none !important; /* 手机端隐藏副标语，释放全部垂直空间给赛况 */
+        display: inline-flex !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.8px !important;
+        background: linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f59e0b 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        margin-top: 2px !important;
+        white-space: nowrap !important;
+      }
+      .company-slogan::before,
+      .company-slogan::after {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 1px;
+        vertical-align: middle;
+        opacity: 0.65;
+      }
+      .company-slogan::before {
+        margin-right: 8px;
+        background: linear-gradient(90deg, transparent, #fde047);
+      }
+      .company-slogan::after {
+        margin-left: 8px;
+        background: linear-gradient(90deg, #fde047, transparent);
       }
 
-      /* 4. 移动端微晶进度胶囊内聚 */
+      /* 5. 纤细进度胶囊与折叠规则条 */
       .mobile-progress-capsule {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 12px;
-        padding: 7px 12px;
+        padding: 7px 14px;
         margin-bottom: 10px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       }
       .mobile-progress-capsule .progress-wrap {
         width: 100%;
@@ -330,32 +371,35 @@
         height: 6px;
       }
 
-      /* 5. 吸顶分段 TabBar (iOS Segmented Control) */
+      .mobile-rules-bar {
+        margin-bottom: 10px !important;
+      }
+
+      /* 6. 吸顶分段 TabBar (双模极速切换) */
       .mobile-admin-tab-wrap {
         display: block;
         position: sticky;
         top: 6px;
         z-index: 850;
-        margin-bottom: 10px;
-        padding: 0;
+        margin-bottom: 12px;
       }
       .mobile-admin-tab-bar {
         display: flex;
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border: 1px solid rgba(16, 185, 129, 0.28);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(16, 185, 129, 0.3);
         border-radius: 14px;
-        padding: 3.5px;
-        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-        gap: 4px;
+        padding: 4px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        gap: 6px;
       }
       .mobile-admin-tab-btn {
         flex: 1;
         border: none;
         background: transparent;
-        padding: 9px 8px;
-        border-radius: 11px;
+        padding: 8px;
+        border-radius: 10px;
         font-size: 13px;
         font-weight: 700;
         color: #64748b;
@@ -367,11 +411,10 @@
         transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         -webkit-tap-highlight-color: transparent;
       }
-      .mobile-admin-tab-btn:active { transform: scale(0.96); }
       .mobile-admin-tab-btn.active {
         background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
         color: #ffffff;
-        box-shadow: 0 4px 12px rgba(6, 95, 70, 0.28);
+        box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25);
       }
       .mobile-admin-tab-badge {
         font-size: 10.5px;
@@ -386,13 +429,127 @@
         color: #fde047;
       }
 
-      /* 6. 视窗互斥面板 */
       .mobile-panel-schedule.is-tab-hidden,
       .mobile-panel-leaderboard.is-tab-hidden {
         display: none !important;
       }
 
-      /* 7. 📱 弹窗全域升维为 iOS 底部半屏抽屉 (Bottom Sheet) */
+      /* 7. ⚽ 对齐图2：职业体育转播级对阵单行流 */
+      #scheduleTable { display: none !important; }
+      .mobile-schedule-list {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+      .mobile-round-card {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 16px !important;
+        padding: 12px 14px !important;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04) !important;
+      }
+      .mobile-round-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .mobile-round-badge {
+        background: #e2e8f0;
+        color: #334155;
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+      .mobile-round-rest {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      /* 极简 1px 底线单行流水对决项 */
+      .mobile-match-item {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        border-radius: 0 !important;
+        padding: 10px 4px !important;
+        margin-bottom: 0 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 6px !important;
+      }
+      .mobile-match-item:last-child {
+        border-bottom: none !important;
+      }
+
+      /* 对阵双方三段式舒展排列 */
+      .mobile-match-top-row {
+        display: flex !important;
+        align-items: center !important;
+        flex: 1 !important;
+        min-width: 0 !important;
+        gap: 6px !important;
+      }
+      .mobile-match-tag {
+        font-size: 10.5px !important;
+        font-weight: 800 !important;
+        padding: 1px 6px !important;
+        border-radius: 4px !important;
+        white-space: nowrap !important;
+      }
+      .court-1 .mobile-match-tag { background: #dcfce7; color: #15803d; }
+      .court-2 .mobile-match-tag { background: #e0f2fe; color: #0369a1; }
+
+      .mobile-team-name {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: #1e293b !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .mobile-team-name.win { color: #047857 !important; font-weight: 800 !important; }
+      .mobile-vs-badge {
+        font-size: 10.5px !important;
+        font-weight: 900 !important;
+        color: #f59e0b !important;
+        margin: 0 2px !important;
+      }
+
+      /* 右侧执裁比分录入胶囊 */
+      .mobile-match-bottom-row {
+        display: flex !important;
+        align-items: center !important;
+        border-top: none !important;
+        padding-top: 0 !important;
+        margin-left: 6px !important;
+      }
+      .mobile-score-box {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+        background: #f8fafc !important;
+        padding: 2px 6px !important;
+        border-radius: 8px !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .mobile-score-input {
+        width: 32px !important;
+        height: 26px !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+      }
+      .mobile-score-colon {
+        font-size: 12px !important;
+      }
+
+      /* 8. 📱 弹窗全域升维为 iOS 底部半屏抽屉 (Bottom Sheet) */
       .modal-overlay {
         align-items: flex-end !important;
         padding: 0 !important;
@@ -407,7 +564,6 @@
         position: relative;
         padding-top: 8px;
       }
-      /* 抽屉顶部手势操作条 (Grabber Handle) */
       .modal-box::before {
         content: '';
         display: block;
@@ -433,7 +589,7 @@
         to { transform: translateY(0); }
       }
 
-      /* 8. 📱 底部微晶悬浮中岛 Dock (App 原生底栏) */
+      /* 9. 📱 底部高定微晶悬浮中岛 Dock (纯净居中 · 杜绝遮挡) */
       .mobile-floating-dock {
         display: flex;
         position: fixed;
