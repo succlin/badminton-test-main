@@ -238,7 +238,7 @@
     @media (max-width: 900px) {
       /* 1. 全局视窗与贴底 TabBar 避让 */
       body {
-        padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 16px)) !important;
+        padding: 10px 10px calc(72px + env(safe-area-inset-bottom, 16px)) !important;
         background: #f1f5f9 !important;
         -webkit-touch-callout: none;
         -webkit-user-select: none;
@@ -328,7 +328,7 @@
         background: linear-gradient(90deg, #fde047, transparent);
       }
 
-      /* 3. 消灭中间碎裂感：精炼进度条与规则条 */
+      /* 3. 消除碎裂横条：轻量化进度与规则 */
       .mobile-progress-capsule {
         display: flex;
         align-items: center;
@@ -360,18 +360,17 @@
         font-size: 12px !important;
       }
 
-      /* 核心：中间笨重的吸顶分段 Tab 彻底隐去，全面由图2底部导航接管！ */
+      /* 中间吸顶分段 Tab 在手机端彻底隐藏，全部由底部 TabBar 接管 */
       .mobile-admin-tab-wrap {
         display: none !important;
       }
 
-      /* 4. 视窗面板切换互斥 */
       .mobile-panel-schedule.is-tab-hidden,
       .mobile-panel-leaderboard.is-tab-hidden {
         display: none !important;
       }
 
-      /* 5. ⚽ 图2标准：职业体育转播单行流对决 */
+      /* 4. ⚽ 图2标准：转播级对阵流水 */
       #scheduleTable { display: none !important; }
       .mobile-schedule-list {
         display: flex !important;
@@ -476,81 +475,105 @@
         font-weight: 800 !important;
       }
 
-      /* 6. 🏆 核心高光：100% 对齐图2红框所示【贴底原生微晶 TabBar】 */
+      /* 5. 🏆 核心重塑：100% 对齐图2红框所示【贴底原生等宽 TabBar】 */
       .mobile-floating-dock {
         display: flex !important;
         position: fixed !important;
         bottom: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        transform: none !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: calc(52px + env(safe-area-inset-bottom, 12px)) !important;
+        padding: 0 0 env(safe-area-inset-bottom, 12px) 0 !important;
+        margin: 0 !important;
         border-radius: 0 !important;
-        background: rgba(255, 255, 255, 0.96) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
+        transform: none !important;
+        background: #ffffff !important;
         border: none !important;
-        border-top: 1px solid rgba(226, 232, 240, 0.85) !important;
-        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05) !important;
-        padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 12px)) !important;
-        justify-content: space-around !important;
+        border-top: 1px solid #e2e8f0 !important;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04) !important;
         z-index: 1000 !important;
+        justify-content: space-around !important;
+        align-items: stretch !important;
+        box-sizing: border-box !important;
       }
-      .dock-btn {
-        flex: 1 !important;
+
+      /* 🎯 关键修复：强制子项 100% 绝对等宽平分全屏（绝不挤在中间） */
+      .mobile-floating-dock > .dock-btn,
+      .mobile-floating-dock > .dropdown {
+        flex: 1 1 0% !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 52px !important;
+        margin: 0 !important;
+        padding: 4px 0 !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 3px !important;
         background: transparent !important;
         border: none !important;
-        color: #64748b !important;
-        padding: 2px 0 !important;
-        font-size: 11px !important;
-        font-weight: 600 !important;
-        white-space: nowrap !important;
-        transition: all 0.18s ease !important;
+        box-sizing: border-box !important;
+        cursor: pointer !important;
         -webkit-tap-highlight-color: transparent !important;
       }
-      .dock-btn:active {
-        transform: scale(0.92) !important;
+
+      .mobile-floating-dock > .dropdown > .dock-btn {
+        width: 100% !important;
+        height: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
       }
-      .dock-btn .dock-icon {
+
+      .mobile-floating-dock .dock-icon {
         font-size: 20px !important;
-        line-height: 1 !important;
+        line-height: 1.1 !important;
+        margin-bottom: 2px !important;
+        display: block !important;
       }
-      /* 选中的活跃 Tab（图2原版绿色高亮 + 加粗） */
-      .dock-btn.active,
-      .dock-btn.highlight {
+
+      .mobile-floating-dock span:not(.dock-icon) {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        line-height: 1.1 !important;
+        white-space: nowrap !important;
+        color: #64748b !important;
+        letter-spacing: -0.2px !important;
+      }
+
+      /* 选中态：正统竞技翡翠绿高亮加粗 */
+      .mobile-floating-dock .dock-btn.active span:not(.dock-icon),
+      .mobile-floating-dock .dock-btn.highlight span:not(.dock-icon) {
         color: #059669 !important;
         font-weight: 800 !important;
       }
-      .dock-btn.active .dock-icon {
-        filter: drop-shadow(0 2px 4px rgba(5, 150, 105, 0.3));
-      }
 
-      /* 底部菜单向上纯白微晶弹出 */
-      .mobile-floating-dock .dropdown {
-        position: static !important;
-      }
+      /* 向上轻弹的赛务工具抽屉菜单 */
       .mobile-floating-dock .dropdown-menu {
         top: auto !important;
         bottom: calc(100% + 8px) !important;
-        right: 12px !important;
+        right: 10px !important;
         left: auto !important;
         min-width: 205px !important;
-        background: rgba(255, 255, 255, 0.98) !important;
-        backdrop-filter: blur(20px) !important;
+        background: #ffffff !important;
         border: 1px solid #e2e8f0 !important;
         border-radius: 14px !important;
         box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12) !important;
+        padding: 6px !important;
       }
       .mobile-floating-dock .dropdown-item {
         color: #334155 !important;
         font-size: 12.5px !important;
-        padding: 9px 12px !important;
+        padding: 8px 12px !important;
+        border-radius: 8px !important;
       }
       .mobile-floating-dock .dropdown-item:hover,
       .mobile-floating-dock .dropdown-item:active {
