@@ -492,7 +492,7 @@
         right: 0 !important;
         width: 100vw !important;
         max-width: 100vw !important;
-        height: calc(52px + env(safe-area-inset-bottom, 12px)) !important;
+        height: calc(54px + env(safe-area-inset-bottom, 12px)) !important;
         padding: 0 0 env(safe-area-inset-bottom, 12px) 0 !important;
         margin: 0 !important;
         border-radius: 0 !important;
@@ -507,14 +507,15 @@
         box-sizing: border-box !important;
       }
 
+      /* 🎯 4个核心 Tab 严格 25% 黄金等分 */
       .mobile-floating-dock > .dock-btn {
-        flex: 1 1 0% !important;
-        width: 0 !important;
+        flex: 1 1 25% !important;
+        width: 25% !important;
         min-width: 0 !important;
-        max-width: none !important;
-        height: 52px !important;
+        max-width: 25% !important;
+        height: 54px !important;
         margin: 0 !important;
-        padding: 4px 0 !important;
+        padding: 5px 0 !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
@@ -539,20 +540,20 @@
         line-height: 1.1 !important;
         white-space: nowrap !important;
         color: #64748b !important;
-        letter-spacing: -0.2px !important;
       }
 
+      /* 选中态：正统竞技翡翠绿高亮加粗 */
       .mobile-floating-dock .dock-btn.active span:not(.dock-icon) {
         color: #059669 !important;
         font-weight: 800 !important;
       }
 
-      /* =================== 🏛️ iOS 原生赛务总控工作台抽屉 (Bottom Sheet) =================== */
+      /* =================== 🏛️ iOS 原生分组列表抽屉 (Grouped Inset List) =================== */
       .action-sheet-overlay {
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.6);
+        background: rgba(15, 23, 42, 0.55);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         z-index: 1100;
@@ -568,123 +569,126 @@
 
       .action-sheet-drawer {
         width: 100%;
-        max-width: 640px;
-        background: #ffffff;
+        max-width: 600px;
+        background: #f1f5f9;
         border-radius: 22px 22px 0 0;
-        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
-        padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 12px));
+        box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.22);
+        padding: 10px 14px calc(24px + env(safe-area-inset-bottom, 12px));
         transform: translateY(100%);
         transition: transform 0.28s cubic-bezier(0.32, 1, 0.32, 1);
-        max-height: 85vh;
+        max-height: 86vh;
         overflow-y: auto;
       }
       .action-sheet-overlay.active .action-sheet-drawer {
         transform: translateY(0);
       }
 
-      /* 顶部手势操作条 (Grabber) */
       .action-sheet-handle {
-        width: 40px;
+        width: 38px;
         height: 4.5px;
         background: #cbd5e1;
         border-radius: 99px;
-        margin: 2px auto 12px;
+        margin: 2px auto 10px;
       }
 
       .action-sheet-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding-bottom: 12px;
-        margin-bottom: 14px;
-        border-bottom: 1px solid #f1f5f9;
+        padding: 0 4px 10px;
+        margin-bottom: 8px;
       }
       .action-sheet-title {
         font-size: 16px;
         font-weight: 800;
         color: #0f172a;
-        display: flex;
-        align-items: center;
-        gap: 6px;
+        letter-spacing: -0.2px;
       }
       .action-sheet-close {
-        background: #f1f5f9;
+        background: #e2e8f0;
         border: none;
         width: 28px;
         height: 28px;
         border-radius: 50%;
         font-size: 16px;
-        color: #64748b;
+        font-weight: 700;
+        color: #475569;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
-      /* 模块化功能分类网格 */
-      .sheet-section-title {
-        font-size: 11.5px;
-        font-weight: 800;
-        color: #64748b;
-        letter-spacing: 0.5px;
-        margin: 12px 4px 8px;
-        text-transform: uppercase;
-      }
-      .sheet-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-bottom: 6px;
-      }
-      .sheet-card-btn {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 10px 6px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        cursor: pointer;
-        transition: all 0.16s ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .sheet-card-btn:active {
-        transform: scale(0.95);
-        background: #f1f5f9;
-      }
-      .sheet-btn-icon {
-        font-size: 22px;
-        line-height: 1;
-      }
-      .sheet-btn-name {
+      /* iOS 原生分组标题与卡片列表容器 */
+      .sheet-group-label {
         font-size: 12px;
         font-weight: 700;
-        color: #1e293b;
-        white-space: nowrap;
+        color: #64748b;
+        letter-spacing: 0.3px;
+        margin: 14px 6px 6px;
       }
-      .sheet-btn-sub {
-        font-size: 10px;
-        color: #94a3b8;
-        font-weight: 500;
-        white-space: nowrap;
+      .sheet-list-group {
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
       }
 
-      /* 特色高亮项 */
-      .sheet-card-btn.primary {
-        background: #f0fdf4;
-        border-color: #bbf7d0;
+      /* 简洁单行列表项流 (去 Emoji 纯净模式) */
+      .sheet-list-item {
+        width: 100%;
+        padding: 13px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #f1f5f9;
+        cursor: pointer;
+        transition: background 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+        text-align: left;
       }
-      .sheet-card-btn.primary .sheet-btn-name {
-        color: #047857;
+      .sheet-list-item:last-child {
+        border-bottom: none;
       }
-      .sheet-card-btn.danger {
-        background: #fef2f2;
-        border-color: #fecaca;
+      .sheet-list-item:active {
+        background: #f8fafc;
       }
-      .sheet-card-btn.danger .sheet-btn-name {
-        color: #b91c1c;
+
+      .sheet-item-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sheet-item-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .sheet-item-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sheet-item-desc {
+        font-size: 11.5px;
+        color: #94a3b8;
+        font-weight: 500;
+      }
+      .sheet-item-chevron {
+        font-size: 14px;
+        color: #cbd5e1;
+        font-weight: 700;
+      }
+
+      /* 警示行（清空比分） */
+      .sheet-list-item.danger .sheet-item-title {
+        color: #dc2626;
+      }
+      .sheet-list-item.danger .sheet-item-desc {
+        color: #f87171;
       }
     }
 
@@ -2726,129 +2730,187 @@
     <span>赛程安排</span>
   </button>
 
-  <!-- Tab 2: 积分榜 -->
+  <!-- Tab 2: 实时总榜 -->
   <button type="button" class="dock-btn" id="dockBtnLeaderboard" onclick="switchAdminMobileTab('leaderboard', true)">
     <span class="dock-icon">🏆</span>
-    <span>实时榜单</span>
+    <span>实时总榜</span>
   </button>
 
-  <!-- Tab 3: 智能排阵 -->
+  <!-- Tab 3: 智能排阵 (核心引擎一键直达) -->
   <button type="button" class="dock-btn" onclick="openSmartScheduleModal()">
     <span class="dock-icon">⚡</span>
     <span>智能排阵</span>
   </button>
 
-  <!-- Tab 4: 战报海报 -->
-  <button type="button" class="dock-btn" onclick="safeExportBattlePoster()">
-    <span class="dock-icon">📸</span>
-    <span>战报海报</span>
-  </button>
-
-  <!-- Tab 5: 赛务总控工作台 (一键唤起原生半屏控制舱) -->
+  <!-- Tab 4: 赛务中枢 (唤起原生分组列表工作台) -->
   <button type="button" class="dock-btn" onclick="openMobileActionSheet()">
     <span class="dock-icon">⚙️</span>
     <span>赛务中枢</span>
   </button>
 </div>
 
-<!-- 🏛️ iOS 原生赛务总控工作台半屏抽屉 (Bottom Action Sheet) -->
+<!-- 🏛️ iOS 原生分组列表赛务总控工作台 (去 Emoji · 纯净列表流) -->
 <div class="action-sheet-overlay admin-only" id="mobileActionSheet" onclick="if(event.target === this) closeMobileActionSheet()">
   <div class="action-sheet-drawer">
     <div class="action-sheet-handle"></div>
     <div class="action-sheet-header">
-      <div class="action-sheet-title">
-        <span>⚙️ 赛务总控工作台</span>
-      </div>
+      <div class="action-sheet-title">赛务总控中枢</div>
       <button type="button" class="action-sheet-close" onclick="closeMobileActionSheet()">×</button>
     </div>
 
-    <!-- 1. 核心编排 (赛前准备) -->
-    <div class="sheet-section-title">⚡ 编排与名册</div>
-    <div class="sheet-grid">
-      <button type="button" class="sheet-card-btn primary" onclick="closeMobileActionSheet(); openSmartScheduleModal();">
-        <span class="sheet-btn-icon">⚡</span>
-        <span class="sheet-btn-name">智能排阵</span>
-        <span class="sheet-btn-sub">微信接龙一键排</span>
+    <!-- 1. 赛前编排与调整 (彻底剔除智能排阵，杜绝重复) -->
+    <div class="sheet-group-label">赛前编排与调整</div>
+    <div class="sheet-list-group">
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openImportScheduleModal();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">导入外部赛程</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">支持羽时代 / Excel</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); openImportScheduleModal();">
-        <span class="sheet-btn-icon">📥</span>
-        <span class="sheet-btn-name">导入赛程</span>
-        <span class="sheet-btn-sub">羽时代/Excel兼容</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openSwapPlayerModal();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">选手全局对调</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">名单全量联动互换</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); openSwapPlayerModal();">
-        <span class="sheet-btn-icon">🔄</span>
-        <span class="sheet-btn-name">选手对调</span>
-        <span class="sheet-btn-sub">全量赛程穿透互换</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openSignupModal();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">发起报名接龙</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">微信群公告格式帖</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
     </div>
 
-    <!-- 2. 现场执裁 (赛中记分) -->
-    <div class="sheet-section-title">⏱️ 执裁与比分</div>
-    <div class="sheet-grid">
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); openImportScoreModal();">
-        <span class="sheet-btn-icon">📋</span>
-        <span class="sheet-btn-name">批量录分</span>
-        <span class="sheet-btn-sub">AI拍照一键回填</span>
+    <!-- 2. 赛况执裁与规则 -->
+    <div class="sheet-group-label">赛况执裁与规则</div>
+    <div class="sheet-list-group">
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openImportScoreModal();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">批量比分录入</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">AI 拍照提取一键注入</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); openRulesModal();">
-        <span class="sheet-btn-icon">⚙️</span>
-        <span class="sheet-btn-name">让分规则</span>
-        <span class="sheet-btn-sub">种子让分与奖惩</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openRulesModal();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">让分与奖惩配置</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">种子负重分档设置</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn danger" onclick="closeMobileActionSheet(); safeAction('清空比分', clearAllScores);">
-        <span class="sheet-btn-icon">🧹</span>
-        <span class="sheet-btn-name">清空比分</span>
-        <span class="sheet-btn-sub">保留对阵重置分</span>
+
+      <button type="button" class="sheet-list-item danger" onclick="closeMobileActionSheet(); safeAction('清空比分', clearAllScores);">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">清空本期比分</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">重置分值并保留排阵</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
     </div>
 
-    <!-- 3. 物料与结算 (赛后交付) -->
-    <div class="sheet-section-title">💰 物料·结算与交付</div>
-    <div class="sheet-grid">
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); openAaModal();">
-        <span class="sheet-btn-icon">💰</span>
-        <span class="sheet-btn-name">费用 AA</span>
-        <span class="sheet-btn-sub">用球精算账单文案</span>
+    <!-- 3. 赛后结算与物料交付 -->
+    <div class="sheet-group-label">赛后结算与物料交付</div>
+    <div class="sheet-list-group">
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); safeExportBattlePoster();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">生成战报海报</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">9:16 高清战况图</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); safeExportScheduleText();">
-        <span class="sheet-btn-icon">🖼️</span>
-        <span class="sheet-btn-name">秩序册单</span>
-        <span class="sheet-btn-sub">A4纸质官方红章</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); safeExportScheduleText();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">秩序册打印单</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">A4 纸质官方红章</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); openExportScheduleModal();">
-        <span class="sheet-btn-icon">📤</span>
-        <span class="sheet-btn-name">复制赛程</span>
-        <span class="sheet-btn-sub">标准互逆文本</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openAaModal();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">费用 AA 结算</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">用球精算与账单文案</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); exportPureScheduleHtml();">
-        <span class="sheet-btn-icon">📱</span>
-        <span class="sheet-btn-name">电子赛程</span>
-        <span class="sheet-btn-sub">单机纯净防篡改</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openExportScheduleModal();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">导出赛程文本</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">标准制表符互逆格式</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); exportMatchResultHtml();">
-        <span class="sheet-btn-icon">🏆</span>
-        <span class="sheet-btn-name">完赛比分</span>
-        <span class="sheet-btn-sub">战报流水交付页</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportPureScheduleHtml();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">选手电子赛程单</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">单机防篡改只读页</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); openSignupModal();">
-        <span class="sheet-btn-icon">📢</span>
-        <span class="sheet-btn-name">发起报名</span>
-        <span class="sheet-btn-sub">每周接龙格式帖</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportMatchResultHtml();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">完赛战报流水页</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">复盘比分与战况流水</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
     </div>
 
-    <!-- 4. 数据存档 -->
-    <div class="sheet-section-title">💾 存档枢纽</div>
-    <div class="sheet-grid">
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); exportTournamentDataJson();">
-        <span class="sheet-btn-icon">💾</span>
-        <span class="sheet-btn-name">备份存档</span>
-        <span class="sheet-btn-sub">导出 season-x.json</span>
+    <!-- 4. 赛季存档中枢 -->
+    <div class="sheet-group-label">赛季存档中枢</div>
+    <div class="sheet-list-group">
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportTournamentDataJson();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">备份本期存档</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">导出 season-x.json</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
-      <button type="button" class="sheet-card-btn" onclick="closeMobileActionSheet(); document.getElementById('jsonFileInput').click();">
-        <span class="sheet-btn-icon">📂</span>
-        <span class="sheet-btn-name">恢复存档</span>
-        <span class="sheet-btn-sub">导入历史赛季数据</span>
+
+      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); document.getElementById('jsonFileInput').click();">
+        <div class="sheet-item-left">
+          <span class="sheet-item-title">恢复历史存档</span>
+        </div>
+        <div class="sheet-item-right">
+          <span class="sheet-item-desc">读取赛季历史数据</span>
+          <span class="sheet-item-chevron">›</span>
+        </div>
       </button>
     </div>
   </div>
