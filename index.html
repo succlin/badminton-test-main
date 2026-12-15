@@ -2121,7 +2121,7 @@
 
     <!-- 📱 移动端专属：规则卡片轻量折叠条 -->
     <div class="mobile-rules-bar" id="mobileRulesBar" onclick="toggleMobileRules()">
-      <span>📌 赛事规则、特殊让分与奖惩契约</span>
+      <span>📌 比赛规则与奖惩机制</span>
       <span class="rules-arrow" id="mobileRulesArrow">展开 ▾</span>
     </div>
 
@@ -2129,18 +2129,18 @@
     <div class="info-grid" id="infoGridContainer">
       <div class="card info-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="margin:0;">📌 比赛规则与特殊让分</h3>
+          <h3 style="margin:0;">📌 比赛规则与让分说明</h3>
           <button class="btn admin-only" style="padding:2px 8px; font-size:11px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;" onclick="openRulesModal()">⚙️ 修改</button>
         </div>
         <div class="badge-buff">• <strong>赛制基准</strong>：采用 <strong>15分制（抢15）</strong>，率先达标者胜。<br>
-      • <strong>基础男女让分</strong>：男双让女双 <strong>5 分</strong>；混双让女双 <strong>3 分</strong>。<br>
-      • <strong>👑 特选【种子高手】</strong>：<span style="color:#b45309; font-weight:800;">种子选手</span><br>
-      • <strong>🏸 让分规则明细：</strong><br>
-      &nbsp;&nbsp;1️⃣ <strong>1 个高手组队（对面无高手 · 1对0）</strong>：组男双让 <strong>8 分</strong>，组混双让 <strong>10 分</strong>（对方开局领先）<br>
-      &nbsp;&nbsp;2️⃣ <strong>两个高手组队合体（对面无高手 · 2对0）</strong>：统一让 <strong>14 分</strong>（对方 14:0 开局）<br>
-      &nbsp;&nbsp;3️⃣ <strong>两边都有高手（隔网相遇）</strong>：高手人数相同（1对1 或 2对2）<strong>0:0 平开不让分</strong>；人数 2对1 抵消后按单高手让分。
+      • <strong>基础让分</strong>：男双让女双 <strong>5 分</strong>；混双让女双 <strong>3 分</strong>。<br>
+      • <strong>👑 种子选手</strong>：<span style="color:#b45309; font-weight:800;">种子选手</span><br>
+      • <strong>🏸 种子让分说明：</strong><br>
+      &nbsp;&nbsp;1️⃣ <strong>单种子选手组队（对方无种子）</strong>：组男双让 <strong>8 分</strong>，组混双让 <strong>10 分</strong>；<br>
+      &nbsp;&nbsp;2️⃣ <strong>双种子选手组队（对方无种子）</strong>：统一让 <strong>14 分</strong>（对方 14:0 开局）；<br>
+      &nbsp;&nbsp;3️⃣ <strong>双方均有种子选手</strong>：人数相同 <strong>0:0 平开不让分</strong>；人数净多1人按单种子让分。
     </div>
-        <p style="font-size: 13px; color: var(--text-muted);">* 对阵双方各执让分，登场前请核对双方高手人数，以净差值为准。</p>
+        <p style="font-size: 13px; color: var(--text-muted);">* 登场前请核对双方选手让分差额，以净差值为准。</p>
       </div>
 
       <div class="card info-card">
@@ -2149,59 +2149,41 @@
           <button class="btn admin-only" style="padding:2px 8px; font-size:11px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;" onclick="openRulesModal()">⚙️ 修改</button>
         </div>
         <div class="badge-tea">
-          <strong>🏆 优胜荣耀：</strong><br>
-          总积分 <strong>前 3 名</strong> 获赠次日美味下午茶！<br>
-          <em>*注：若【<span style="color:#b45309; font-weight:800;">种子选手</span>】打进前 3 名，锁定荣誉榜首，奖励名额自动顺延给后续队友。</em>
+          <strong>🏆 优胜奖励：</strong><br>
+          总积分 <strong>前 3 名</strong> 获赠次日美味下午茶。<br>
+          <em>*注：若【<span style="color:#b45309; font-weight:800;">种子选手</span>】进入前 3 名，锁定荣誉榜首，奖励名额自动顺延给后续选手。</em>
         </div>
         <div class="badge-punish">
-          <strong>💸 赞助预警：</strong><br>
-          总积分 <strong>倒数 3 名</strong>，将 全额承包优胜者的下午茶赞助款！
+          <strong>💸 赞助说明：</strong><br>
+          总积分 <strong>后 3 名</strong> 赞助优胜者下午茶。
         </div>
       </div>
     </div>
 
-    <!-- 📱 移动端专属吸顶分段式 APP 标签控制器 -->
-    <div class="mobile-admin-tab-wrap">
-      <div class="mobile-admin-tab-bar">
-        <button type="button" class="mobile-admin-tab-btn active" id="adminTabBtnSchedule" onclick="switchAdminMobileTab('schedule')">
-          <span>⏱️ 赛程执法</span>
-          <span class="mobile-admin-tab-badge" id="adminTabScheduleBadge">0场</span>
-        </button>
-        <button type="button" class="mobile-admin-tab-btn" id="adminTabBtnLeaderboard" onclick="switchAdminMobileTab('leaderboard')">
-          <span>🏆 积分结算</span>
-          <span class="mobile-admin-tab-badge">实时榜</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 赛程表 (移动端绑定为面板 ①) -->
+    <!-- 赛程表 -->
     <div class="card mobile-panel-schedule" id="scheduleCardWrap">
       <div class="table-header-bar">
         <div class="table-header-left">
           <div class="table-header-main-row">
-            <h3 id="scheduleTableTitle" style="margin: 0;">⏱️ 执行赛程表 (等待排阵)</h3>
-            <!-- 📱 手机端专用赛务折叠开关 -->
-            <button type="button" class="mobile-tools-toggle admin-only" id="mobileToolsToggleBtn" onclick="toggleMobileScheduleTools()">
-              🛠️ 赛务工具 ▾
-            </button>
+            <h3 id="scheduleTableTitle" style="margin: 0;">⏱️ 比赛赛程 (未排阵)</h3>
           </div>
           
-          <!-- 🛠️ 赛务工具按钮组 (PC端平铺 · 移动端收纳为优雅抽屉) -->
+          <!-- 🛠️ PC 宽屏赛务工具按钮组 -->
           <div class="table-tools-group table-tools-collapsible admin-only" id="tableToolsCollapse">
             <button class="btn-inline-import" onclick="openSmartScheduleModal()">⚡ 智能排阵</button>
-            <button class="btn-inline-import" style="background:#eff6ff; color:#0284c7; border-color:#bfdbfe;" onclick="openImportScheduleModal()">📥 导入外部赛程</button>
+            <button class="btn-inline-import" style="background:#eff6ff; color:#0284c7; border-color:#bfdbfe;" onclick="openImportScheduleModal()">📥 导入赛程</button>
             <button class="btn-inline-import" style="background:#f8fafc; color:#334155; border-color:#cbd5e1;" onclick="openExportScheduleModal()">📤 导出赛程文本</button>
             <button class="btn-inline-import" style="background:#f0fdf4; color:#047857; border-color:#86efac;" onclick="openImportScoreModal()">📋 批量录入比分</button>
-            <button class="btn-inline-import" style="background:#fff7ed; color:#c2410c; border-color:#fed7aa;" onclick="openSwapPlayerModal()">🔄 选手全局对调</button>
+            <button class="btn-inline-import" style="background:#fff7ed; color:#c2410c; border-color:#fed7aa;" onclick="openSwapPlayerModal()">🔄 选手对调</button>
             <button class="btn-inline-import" style="background:#f0fdf4; color:#059669; border-color:#bbf7d0;" onclick="exportScheduleText()">🖼️ 秩序册打印单</button>
             <button class="btn-inline-import" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;" onclick="safeAction('清空比分', clearAllScores)">🧹 清空本期比分</button>
           </div>
         </div>
-        <span class="table-header-tip">点击选手胶囊可高亮追踪个人全部场次</span>
+        <span class="table-header-tip">点击选手可高亮追踪个人全部场次</span>
       </div>
 
       <div class="player-filter-bar" id="playerFilterBar" style="display:none;">
-        <span class="filter-label">🔍 球星追踪：</span>
+        <span class="filter-label">🔍 选手筛选：</span>
       </div>
       
       <div class="table-container" id="tableContainer">
@@ -2212,32 +2194,32 @@
         <div id="emptySchedulePlaceholder">
           <div class="empty-state-card admin-only">
             <div class="empty-icon">🏸</div>
-            <div class="empty-title">本期羽毛球团建尚未排阵</div>
-            <div class="empty-desc">支持直接粘贴微信群接龙智能排阵，亦可一键导入 Excel / 羽时代对阵名单！</div>
+            <div class="empty-title">当前比赛尚未排阵</div>
+            <div class="empty-desc">支持粘贴微信群接龙智能排阵，亦可一键导入 Excel / 羽时代对阵名单。</div>
             <button class="btn btn-smart" style="font-size:14px; padding:10px 20px;" onclick="openSmartScheduleModal()">⚡ 智能排阵</button>
           </div>
         </div>
-		 <!-- 📱 手机端专用赛程流式卡片容器 (屏幕<=768px时自动呈现) -->
+        <!-- 📱 手机端赛程流容器 -->
         <div class="mobile-schedule-list" id="mobileScheduleList" style="display: none;"></div>
       </div>
     </div>
 
-    <!-- 积分榜 (移动端绑定为面板 ②) -->
+    <!-- 积分榜 -->
     <div class="card mobile-panel-leaderboard" id="leaderboardCardWrap">
       <div class="leaderboard-header">
         <div>
-          <h3 style="margin-bottom: 2px;">🏆 实时个人积分榜 &amp; 赛后结算</h3>
-          <p style="font-size: 12px; color: var(--text-muted);">排序规则：胜场数优先 → 净胜分优先 → 总得分优先（特权顺延自动执行）</p>
+          <h3 style="margin-bottom: 2px;">🏆 实时积分榜</h3>
+          <p style="font-size: 12px; color: var(--text-muted);">排序规则：胜场数优先 → 净胜分优先 → 总得分优先（荣誉顺延自动执行）</p>
         </div>
         <div class="admin-config-row admin-only">
           <div class="vip-config-box">
             <span>🏸 赛事期数：第</span>
-            <input type="number" id="editionInput" class="vip-input" style="width: 52px; text-align: center;" value="1" min="1" placeholder="1" title="仅需输入期数纯数字（如：1），系统将自动规范呈现" oninput="onAdminConfigChange()">
+            <input type="number" id="editionInput" class="vip-input" style="width: 52px; text-align: center;" value="1" min="1" placeholder="1" title="仅需输入纯数字期数" oninput="onAdminConfigChange()">
             <span>期</span>
           </div>
           <div class="vip-config-box">
             <span>👑 荣誉顺延：</span>
-            <input type="text" id="vipNamesInput" class="vip-input" value="种子选手" placeholder="特权选手姓名" title="如有多位请用逗号隔开；打入前列锁定荣誉榜首，奖励顺延下一名" oninput="onAdminConfigChange()">
+            <input type="text" id="vipNamesInput" class="vip-input" value="种子选手" placeholder="种子选手姓名" title="打入前列锁定荣誉榜首，奖励顺延下一名" oninput="onAdminConfigChange()">
           </div>
         </div>
       </div>
@@ -2248,20 +2230,20 @@
           <thead>
             <tr>
               <th style="width: 65px;">排名</th>
-              <th>球星选手</th>
+              <th>选手</th>
               <th>已赛</th>
               <th>胜 / 负</th>
               <th>总得分</th>
               <th>净胜分</th>
-              <th>赛后奖惩状态</th>
+              <th>奖惩状态</th>
             </tr>
           </thead>
-          <tbody id="leaderboardBody"><tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:32px 0;">— 暂无参赛数据，请先生成赛程 —</td></tr></tbody>
+          <tbody id="leaderboardBody"><tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:32px 0;">— 暂无比赛数据，请先生成赛程 —</td></tr></tbody>
         </table>
       </div>
 
-      <!-- 移动端战神卡片流 -->
-      <div class="mobile-leaderboard-list" id="mobileLeaderboardList"><div style="text-align:center; color:#94a3b8; padding:24px 0; font-size:13px;">— 暂无参赛数据 —</div></div>
+      <!-- 移动端卡片流 -->
+      <div class="mobile-leaderboard-list" id="mobileLeaderboardList"><div style="text-align:center; color:#94a3b8; padding:24px 0; font-size:13px;">— 暂无比赛数据 —</div></div>
     </div>
 
     <!-- 底部专属纯文字极简规范 (无胶囊外框 · 通透原汁原味) -->
@@ -5332,25 +5314,14 @@
 
     // 🎯 动态萃取奖惩标的（奶茶 / 饮料 / 咖啡 / 下午茶）
     const rewardCombined = (rules.rewardText || '') + (rules.penaltyText || '');
-    let itemLabel = '奶茶';
+    let itemLabel = '下午茶';
     if (rewardCombined.includes('饮料')) itemLabel = '饮料';
     else if (rewardCombined.includes('咖啡')) itemLabel = '咖啡';
-    else if (rewardCombined.includes('下午茶')) itemLabel = '下午茶';
     else if (rewardCombined.includes('奶茶')) itemLabel = '奶茶';
+    else if (rewardCombined.includes('下午茶')) itemLabel = '下午茶';
 
-    const winStatusLabel = `🏆 优胜荣耀 · 尊享${itemLabel}`;
-    const sponsorStatusLabel = `🎁 豪气买单 · ${itemLabel}赞助`;
-
-    // 🌟 中坚正能量专属梯队文案库（依顺位递进，绝不重复）
-    const midTierTitles = [
-      '⚡ 战力爆棚 · 稳步上分',
-      '🔥 攻防兼备 · 稳中求进',
-      '🎯 棋逢对手 · 渐入佳境',
-      '🏸 韧性拉满 · 蓄势待发',
-      '💫 关键搭档 · 战力在线',
-      '🚀 潜能觉醒 · 下期黑马'
-    ];
-    let midTierCursor = 0;
+    const winStatusLabel = `优胜 (获赠${itemLabel})`;
+    const sponsorStatusLabel = `赞助${itemLabel}`;
 
     ranked.forEach((p, idx) => {
       p.rank = idx + 1;
@@ -5359,10 +5330,10 @@
 
       if (completedMatches === 0) {
         p.statusType = 'pending';
-        p.statusLabel = '赛前就绪';
+        p.statusLabel = '未开赛';
       } else if (isVip && idx < rules.rewardCount) {
         p.statusType = 'vip';
-        p.statusLabel = '👑 荣誉领跑 · 特邀榜首';
+        p.statusLabel = '荣誉优胜 (顺延)';
       } else if (rewardQuota > 0) {
         p.statusType = 'tea';
         p.isDeferred = (idx >= rules.rewardCount);
@@ -5373,12 +5344,9 @@
         p.statusLabel = sponsorStatusLabel;
       } else {
         p.statusType = 'safe';
-        // 依次分发专属梯级称号
-        p.statusLabel = midTierTitles[midTierCursor % midTierTitles.length];
-        midTierCursor++;
+        p.statusLabel = '完赛';
       }
     });
-
     return { ranked, totalMatches, completedMatches, itemLabel };
   }
 
@@ -7135,33 +7103,30 @@ ${listStr.trim()}`;
 
     let handicapHtml = `• <strong>赛制基准</strong>：采用 <strong>${escapeHtml(c.pointsCap || '15分制（抢15）')}</strong>，率先达标者胜。<br>`;
     handicapHtml += `
-      • <strong>基础男女让分</strong>：男双让女双 <strong>${c.genderMenVsWomen || 0} 分</strong>；混双让女双 <strong>${c.genderMixVsWomen || 0} 分</strong>。<br>
-      • <strong>👑 特选【负重种子分档】</strong>：<span style="color:#b45309; font-weight:800;">${handicapDetailsStr}</span><br>
-      • <strong>🏸 专属负荷精算法则：</strong><br>
-      &nbsp;&nbsp;1️⃣ <strong>双打团队负重累计</strong>：每队负重 = 登场两位选手的专属负荷分之和（非种子为0）；<br>
-      &nbsp;&nbsp;2️⃣ <strong>两队负重净差开局</strong>：团队负荷少的一方，开局直接获得<strong>【两队负荷分净差值】</strong>领先；<br>
-      &nbsp;&nbsp;3️⃣ <strong>合体/隔网精算自愈</strong>：双方均有种子时只让差额分；负荷相同 <strong>0:0 平开</strong>！
+      • <strong>基础让分</strong>：男双让女双 <strong>${c.genderMenVsWomen || 0} 分</strong>；混双让女双 <strong>${c.genderMixVsWomen || 0} 分</strong>。<br>
+      • <strong>👑 种子选手分档</strong>：<span style="color:#b45309; font-weight:800;">${handicapDetailsStr}</span><br>
+      • <strong>🏸 种子让分说明：</strong><br>
+      &nbsp;&nbsp;1️⃣ <strong>双方负重差额开局</strong>：登场选手专属负重分相加，差额大的一方让分，对方开局领先净差分值；<br>
+      &nbsp;&nbsp;2️⃣ <strong>双方均有种子选手</strong>：按两队负重总分差额计算；负重相同 <strong>0:0 平开不让分</strong>。
     `;
 
-    // 2️⃣ 右卡片【赛后奖惩机制】：与荣誉顺延名单 + 专属种子池全域打通
     const activeVipInput = document.getElementById('vipNamesInput');
-    // 🟢 替换为以下新代码：
     const deferVipRaw = (activeVipInput ? activeVipInput.value : (appState.vipNames || '')).trim();
     const deferVipList = parseRosterList(deferVipRaw);
     const deferVipStr = deferVipList.length > 0 ? deferVipList.join('、') : '';
 
     const vipTipHtml = (deferVipList.length > 0) 
-      ? `<em>*注：若【<span style="color:#b45309; font-weight:800;">${escapeHtml(deferVipStr)}</span>】打进前 ${c.rewardCount || 3} 名，锁定荣誉榜首，奖励名额自动顺延给后续队友。</em>` 
-      : `<em>*注：全员均等竞逐奖惩，无荣誉顺延。</em>`;
+      ? `<em>*注：若【<span style="color:#b45309; font-weight:800;">${escapeHtml(deferVipStr)}</span>】进入前 ${c.rewardCount || 3} 名，锁定荣誉榜首，奖励名额自动顺延给后续选手。</em>` 
+      : `<em>*注：全员按积分竞争奖励，无荣誉顺延。</em>`;
 
     container.innerHTML = `
       <div class="card info-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="margin:0;">📌 比赛规则与特殊让分</h3>
+          <h3 style="margin:0;">📌 比赛规则与让分说明</h3>
           <button class="btn admin-only" style="padding:2px 8px; font-size:11px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;" onclick="openRulesModal()">⚙️ 修改</button>
         </div>
         <div class="badge-buff">${handicapHtml}</div>
-        <p style="font-size: 13px; color: var(--text-muted);">* 对阵双方各执让分，登场前请核对双方选手专属负重值，以净差值为准。</p>
+        <p style="font-size: 13px; color: var(--text-muted);">* 登场前请核对双方选手让分差额，以净差值为准。</p>
       </div>
 
       <div class="card info-card">
@@ -7170,13 +7135,13 @@ ${listStr.trim()}`;
           <button class="btn admin-only" style="padding:2px 8px; font-size:11px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;" onclick="openRulesModal()">⚙️ 修改</button>
         </div>
         <div class="badge-tea">
-          <strong>🏆 优胜荣耀：</strong><br>
-          总积分 <strong>前 ${c.rewardCount || 3} 名</strong> ${escapeHtml(c.rewardText || '获赠次日美味下午茶')}！<br>
+          <strong>🏆 优胜奖励：</strong><br>
+          总积分 <strong>前 ${c.rewardCount || 3} 名</strong> ${escapeHtml(c.rewardText || '获赠次日美味下午茶')}。<br>
           ${vipTipHtml}
         </div>
         <div class="badge-punish">
-          <strong>💸 赞助预警：</strong><br>
-          总积分 <strong>倒数 ${c.penaltyCount || 3} 名</strong>，将 ${escapeHtml(c.penaltyText || '全额承包优胜者的下午茶赞助款！')}
+          <strong>💸 赞助说明：</strong><br>
+          总积分 <strong>后 ${c.penaltyCount || 3} 名</strong> 赞助优胜者下午茶。
         </div>
       </div>
     `;
