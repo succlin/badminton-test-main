@@ -226,7 +226,6 @@
       display: none; /* 桌面端隐藏 */
     }
 
-    // 🟢 替换为以下新代码：
     /* 🖥️ 桌面端宽屏自适应防护 (双面板完整并存，不被手机端 Tab 互斥类阻断) */
     @media (min-width: 901px) {
       .mobile-panel-schedule,
@@ -235,29 +234,87 @@
       }
     }
 
-    /* 📱 移动端 App 级视窗隔离控制器 (覆盖 900px 以下所有主流手机与折叠屏) */
+    /* 📱 移动端顶级原生 App 化视界控制器 (覆盖 900px 以下主流手机) */
     @media (max-width: 900px) {
-      /* 移动端顶部隐藏笨重 toolbar，底部中岛全面接管 */
+      /* 1. 视窗安全底垫 (彻底适配 iOS Home Bar 手势条) */
+      body {
+        padding: 8px 10px calc(92px + env(safe-area-inset-bottom, 20px)) !important;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      /* 输入框解除禁止选择，保证自然输入 */
+      input, textarea {
+        -webkit-user-select: auto !important;
+        user-select: auto !important;
+      }
+
+      /* 2. 隐藏 PC 端冗余 toolbar */
       .toolbar {
         display: none !important;
       }
 
-      /* 📱 注入系统级底部安全垫高 (确保手势条与悬浮中岛绝对不遮挡内容) */
-      body {
-        padding-bottom: calc(88px + env(safe-area-inset-bottom, 20px)) !important;
+      /* 3. 👑 顶部横幅极致轻量化：蜕变为 52px 原生灵动微晶 App-Bar */
+      .header {
+        padding: 8px 14px !important;
+        border-radius: 14px !important;
+        margin-bottom: 8px !important;
+        box-shadow: 0 4px 14px rgba(2, 44, 34, 0.25) !important;
+      }
+      .header::before { display: none; }
+      .header-inner {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100%;
+      }
+      .brand-section {
+        flex-direction: row !important;
+        align-items: center !important;
+        padding: 0 !important;
+        gap: 8px;
+        max-width: 72% !important;
+      }
+      .logo-wrapper {
+        min-height: unset !important;
+        max-height: 34px !important;
+        min-width: unset !important;
+        padding: 2px 6px !important;
+        margin-bottom: 0 !important;
+        border-radius: 8px !important;
+        animation: none !important;
+      }
+      .company-logo {
+        max-height: 28px !important;
+        max-width: 85px !important;
+      }
+      .brand-title-wrap {
+        align-items: flex-start !important;
+        gap: 0 !important;
+      }
+      .company-name {
+        font-size: 16px !important;
+        letter-spacing: 1px !important;
+        line-height: 1.2 !important;
+      }
+      .company-slogan {
+        display: none !important; /* 手机端隐藏副标语，释放全部垂直空间给赛况 */
       }
 
-      /* 移动端纤细进度胶囊 */
+      /* 4. 移动端微晶进度胶囊内聚 */
       .mobile-progress-capsule {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #ffffff;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border: 1px solid #e2e8f0;
         border-radius: 12px;
-        padding: 8px 14px;
-        margin-bottom: 12px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        padding: 7px 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       }
       .mobile-progress-capsule .progress-wrap {
         width: 100%;
@@ -269,28 +326,28 @@
         color: var(--text-main);
       }
       .mobile-progress-capsule .progress-bar-bg {
-        width: 130px;
+        width: 110px;
         height: 6px;
       }
 
-      /* 移动端吸顶分段 Tab */
+      /* 5. 吸顶分段 TabBar (iOS Segmented Control) */
       .mobile-admin-tab-wrap {
         display: block;
         position: sticky;
         top: 6px;
         z-index: 850;
-        margin-bottom: 12px;
-        padding: 2px 0;
+        margin-bottom: 10px;
+        padding: 0;
       }
       .mobile-admin-tab-bar {
         display: flex;
         background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(16, 185, 129, 0.35);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(16, 185, 129, 0.28);
         border-radius: 14px;
-        padding: 4px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        padding: 3.5px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
         gap: 4px;
       }
       .mobile-admin-tab-btn {
@@ -298,7 +355,7 @@
         border: none;
         background: transparent;
         padding: 9px 8px;
-        border-radius: 10px;
+        border-radius: 11px;
         font-size: 13px;
         font-weight: 700;
         color: #64748b;
@@ -307,10 +364,10 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         -webkit-tap-highlight-color: transparent;
       }
-      .mobile-admin-tab-btn:active { transform: scale(0.97); }
+      .mobile-admin-tab-btn:active { transform: scale(0.96); }
       .mobile-admin-tab-btn.active {
         background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
         color: #ffffff;
@@ -329,36 +386,71 @@
         color: #fde047;
       }
 
-      /* 🎯 手机端严格视窗互斥隔离核心：彻底杜绝双长面板同屏平铺 */
+      /* 6. 视窗互斥面板 */
       .mobile-panel-schedule.is-tab-hidden,
       .mobile-panel-leaderboard.is-tab-hidden {
         display: none !important;
       }
 
-      /* 手机端彻底停用旧式悬浮电梯，全面交由吸顶分段 Tab 掌控 */
-      .mobile-floating-elevator {
-        display: none !important;
+      /* 7. 📱 弹窗全域升维为 iOS 底部半屏抽屉 (Bottom Sheet) */
+      .modal-overlay {
+        align-items: flex-end !important;
+        padding: 0 !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+      }
+      .modal-box {
+        max-width: 100% !important;
+        max-height: 86vh !important;
+        border-radius: 22px 22px 0 0 !important;
+        box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.3) !important;
+        animation: slideUpBottomSheet 0.28s cubic-bezier(0.32, 1, 0.32, 1) !important;
+        position: relative;
+        padding-top: 8px;
+      }
+      /* 抽屉顶部手势操作条 (Grabber Handle) */
+      .modal-box::before {
+        content: '';
+        display: block;
+        width: 38px;
+        height: 4.5px;
+        background: #cbd5e1;
+        border-radius: 99px;
+        margin: 4px auto 8px;
+      }
+      .modal-header {
+        border-radius: 14px 14px 0 0;
+        padding: 12px 18px !important;
+      }
+      .modal-body {
+        padding: 16px 18px 24px !important;
+      }
+      .modal-footer {
+        padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 10px)) !important;
       }
 
-      /* 📱 底部悬浮微晶中岛 (iOS Floating Island Dock) */
+      @keyframes slideUpBottomSheet {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
+
+      /* 8. 📱 底部微晶悬浮中岛 Dock (App 原生底栏) */
       .mobile-floating-dock {
         display: flex;
         position: fixed;
-        bottom: 16px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
         left: 50%;
         transform: translateX(-50%);
         z-index: 900;
         align-items: center;
         gap: 6px;
-        background: rgba(15, 23, 42, 0.92);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        background: rgba(15, 23, 42, 0.94);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 99px;
-        padding: 6px 12px;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        user-select: none;
-        max-width: 95vw;
+        padding: 6px 14px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        max-width: 94vw;
       }
       .dock-btn {
         display: flex;
@@ -368,30 +460,26 @@
         gap: 2px;
         background: transparent;
         border: none;
-        color: #ffffff;
-        padding: 4px 8px;
+        color: #f1f5f9;
+        padding: 4px 10px;
         border-radius: 12px;
         cursor: pointer;
-        font-size: 10.5px;
+        font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
-        transition: all 0.2s ease;
+        transition: transform 0.16s ease;
         -webkit-tap-highlight-color: transparent;
       }
       .dock-btn:active {
-        transform: scale(0.92);
+        transform: scale(0.9);
         background: rgba(255, 255, 255, 0.14);
       }
       .dock-btn .dock-icon {
-        font-size: 16px;
+        font-size: 17px;
         line-height: 1.1;
       }
       .dock-btn.highlight {
         color: #34d399;
-      }
-      /* 底部中岛呼出的下拉菜单向上弹出 (Pop-Up) */
-      .mobile-floating-dock .dropdown {
-        position: relative;
       }
       .mobile-floating-dock .dropdown-menu {
         top: auto !important;
@@ -399,23 +487,11 @@
         right: -10px !important;
         left: auto !important;
         min-width: 215px;
-        box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.45);
         background: rgba(15, 23, 42, 0.96);
-        backdrop-filter: blur(20px);
+        backdrop-filter: blur(24px);
         border: 1px solid rgba(52, 211, 153, 0.3);
-      }
-      .mobile-floating-dock .dropdown-item {
-        color: #e2e8f0;
-        font-size: 13px;
-        padding: 9px 12px;
-      }
-      .mobile-floating-dock .dropdown-item:hover,
-      .mobile-floating-dock .dropdown-item:active {
-        background: rgba(255, 255, 255, 0.14);
-        color: #ffffff;
-      }
-      .mobile-floating-dock .dropdown-divider {
-        background: rgba(255, 255, 255, 0.14);
       }
     }
 
@@ -4038,8 +4114,15 @@
      ========================================================================== */
   let currentAdminMobileTab = 'schedule'; // 'schedule' | 'leaderboard'
 
-  // 🟢 替换为以下新代码：
+  // 📱 原生 App 级物理震动触感反馈触发器 (Haptic Feedback)
+  function triggerHaptic(duration = 12) {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate(duration); } catch (e) {}
+    }
+  }
+
   function switchAdminMobileTab(tabKey, shouldScroll = false) {
+    triggerHaptic(12);
     currentAdminMobileTab = tabKey || 'schedule';
     const isSchedule = (currentAdminMobileTab === 'schedule');
 
@@ -4048,13 +4131,13 @@
     const panelSchedule = document.getElementById('scheduleCardWrap');
     const panelLeaderboard = document.getElementById('leaderboardCardWrap');
 
-    // 1. 顶部 Tab 按钮视觉状态切换
+    // 1. 顶部 Tab 按钮微晶激活态
     if (btnSchedule && btnLeaderboard) {
       btnSchedule.classList.toggle('active', isSchedule);
       btnLeaderboard.classList.toggle('active', !isSchedule);
     }
 
-    // 2. 📱 视窗互斥隔离：激活当前面板，彻底隐藏对立面板
+    // 2. 📱 视窗物理互斥隔离：彻底隐藏非当前面板
     if (panelSchedule && panelLeaderboard) {
       if (isSchedule) {
         panelSchedule.classList.remove('is-tab-hidden');
@@ -4065,7 +4148,7 @@
       }
     }
 
-    // 3. 原生 App 级平滑视窗自适应滚动
+    // 3. 原生 App 级平滑视窗聚焦
     if (shouldScroll && window.innerWidth <= 900) {
       document.querySelector('.mobile-admin-tab-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
