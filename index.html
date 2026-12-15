@@ -635,10 +635,10 @@
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
       }
 
-      /* 简洁单行列表项流 (去 Emoji 纯净模式) */
+      /* 简洁四字单行流 (纯净零注释 · iOS 原生 Action Sheet 标准) */
       .sheet-list-item {
         width: 100%;
-        padding: 13px 14px;
+        padding: 13px 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -649,6 +649,7 @@
         transition: background 0.15s ease;
         -webkit-tap-highlight-color: transparent;
         text-align: left;
+        box-sizing: border-box;
       }
       .sheet-list-item:last-child {
         border-bottom: none;
@@ -657,41 +658,26 @@
         background: #f8fafc;
       }
 
-      .sheet-item-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
       .sheet-item-title {
-        font-size: 13.5px;
-        font-weight: 700;
-        color: #0f172a;
-      }
-      .sheet-item-right {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .sheet-item-desc {
-        font-size: 11.5px;
-        color: #94a3b8;
-        font-weight: 500;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+        letter-spacing: 0.8px;
+        white-space: nowrap;
       }
       .sheet-item-chevron {
-        font-size: 14px;
+        font-size: 17px;
         color: #cbd5e1;
-        font-weight: 700;
+        font-weight: 500;
+        line-height: 1;
       }
 
-      /* 警示行（清空比分） */
+      /* 危险操作（清空比分）沉稳警示红 */
       .sheet-list-item.danger .sheet-item-title {
         color: #dc2626;
-      }
-      .sheet-list-item.danger .sheet-item-desc {
-        color: #f87171;
+        font-weight: 700;
       }
     }
-
     /* =================== 头部主视觉横幅 =================== */
     .header {
       position: relative;
@@ -2731,168 +2717,88 @@
   </button>
 </div>
 
-<!-- 🏛️ iOS 原生分组功能抽屉 (纯净生活化语言 · 告别技术黑话) -->
+<!-- 🏛️ 赛事工具 (全员严格四字对仗 · 零注释 · 零黑话) -->
 <div class="action-sheet-overlay admin-only" id="mobileActionSheet" onclick="if(event.target === this) closeMobileActionSheet()">
   <div class="action-sheet-drawer">
     <div class="action-sheet-handle"></div>
     <div class="action-sheet-header">
-      <div class="action-sheet-title">比赛设置与工具</div>
+      <div class="action-sheet-title">赛事工具</div>
       <button type="button" class="action-sheet-close" onclick="closeMobileActionSheet()">×</button>
     </div>
 
-    <!-- 1. 排阵与名单 -->
-    <div class="sheet-group-label">排阵与名单</div>
+    <!-- 分组一：赛前准备 -->
+    <div class="sheet-group-label">赛前准备</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openImportScheduleModal();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">导入赛程表</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">粘贴微信文字或 Excel 表格</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">导入赛程</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openSwapPlayerModal();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">换人与调位</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">调换两位选手的比赛场次</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">选手调换</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openSignupModal();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">生成报名接龙</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">复制文案到微信群发起接龙</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">活动报名</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
     </div>
 
-    <!-- 2. 记分与规则 -->
-    <div class="sheet-group-label">记分与规则</div>
+    <!-- 分组二：比赛执裁 -->
+    <div class="sheet-group-label">比赛执裁</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openImportScoreModal();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">批量录入比分</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">粘贴记分文字快速录入</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">批量录分</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openRulesModal();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">让分与奖励设置</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">设置种子让分与下午茶奖励</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">规则设置</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item danger" onclick="closeMobileActionSheet(); safeAction('清空比分', clearAllScores);">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">清空当前比分</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">仅清除得分，保留排阵名单</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">清空比分</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
     </div>
 
-    <!-- 3. 结算与分享 -->
-    <div class="sheet-group-label">结算与分享</div>
+    <!-- 分组三：赛后分享 -->
+    <div class="sheet-group-label">赛后分享</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); safeExportBattlePoster();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">生成比赛海报</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">制作精美战报图片发群分享</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">生成海报</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); safeExportScheduleText();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">打印纸质赛程表</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">适合 A4 纸打印现场张贴</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">打印赛程</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openAaModal();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">AA 费用分摊计算</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">自动计算场地与用球人均费用</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">费用分摊</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openExportScheduleModal();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">复制赛程文字</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">纯文本格式，可直接发群</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">复制文字</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportPureScheduleHtml();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">生成手机查赛程网页</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">发给选手自行在手机查看对阵</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">手机赛程</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportMatchResultHtml();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">生成完整赛果网页</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">包含最终得分与排名记录</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">赛果记录</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
     </div>
 
-    <!-- 4. 数据备份与恢复 -->
-    <div class="sheet-group-label">数据备份与恢复</div>
+    <!-- 分组四：数据管理 -->
+    <div class="sheet-group-label">数据管理</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportTournamentDataJson();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">导出备份文件</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">将比赛数据下载保存到电脑/手机</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">备份数据</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
-
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); document.getElementById('jsonFileInput').click();">
-        <div class="sheet-item-left">
-          <span class="sheet-item-title">导入备份文件</span>
-        </div>
-        <div class="sheet-item-right">
-          <span class="sheet-item-desc">读取之前保存的比赛记录</span>
-          <span class="sheet-item-chevron">›</span>
-        </div>
+        <span class="sheet-item-title">恢复数据</span>
+        <span class="sheet-item-chevron">›</span>
       </button>
     </div>
   </div>
