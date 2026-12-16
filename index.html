@@ -1391,57 +1391,13 @@
     }
   };
 
-  function computePwdDigest(plainPwd) {
-    if (!plainPwd || !String(plainPwd).trim()) return '';
-    const salted = 'SODA_BADMINTON_SALT_2026_' + String(plainPwd).trim();
-    let h1 = 0x811c9dc5, h2 = 0x1b873593;
-    for (let i = 0; i < salted.length; i++) {
-      const ch = salted.charCodeAt(i);
-      h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
-      h2 ^= (ch + i); h2 = Math.imul(h2, 0x85ebca6b);
-    }
-    return ((h1 >>> 0).toString(16).padStart(8, '0')) + ((h2 >>> 0).toString(16).padStart(8, '0'));
-  }
-
   /* ==========================================================================
-     🔐 方案 B 门禁全屏锁逻辑控制器 (会话隔离 + 抖动告警 + Logo 自动联动)
+     🔐 门禁空置放行桩 (直接通行，零阻拦)
      ========================================================================== */
-  function syncGatekeeperBranding() {
-    const bName = document.getElementById('brandName')?.innerText;
-    const gkBName = document.getElementById('gatekeeperBrandName');
-    if (bName && gkBName) gkBName.innerText = bName;
-
-    const bSlogan = document.getElementById('brandSlogan')?.innerText;
-    const gkBSlogan = document.getElementById('gatekeeperBrandSlogan');
-    if (bSlogan && gkBSlogan) gkBSlogan.innerText = bSlogan;
-  }
-
-  function checkGatekeeperStatus() {
-    // 🌟 核心优化：直接物理移除门禁遮罩，确保看板 100% 秒开，绝不卡死
-    const overlay = document.getElementById('gatekeeperOverlay');
-    if (overlay) {
-      overlay.remove();
-    }
-  }
-
-  function submitGatekeeperPwd() {
-    const overlay = document.getElementById('gatekeeperOverlay');
-    if (overlay) {
-      overlay.remove();
-    }
-  }
-
-  function toggleGatekeeperEye(btn) {
-    const inp = document.getElementById('gatekeeperPwdInput');
-    if (!inp) return;
-    if (inp.type === 'password') {
-      inp.type = 'text';
-      btn.innerText = '🔒';
-    } else {
-      inp.type = 'password';
-      btn.innerText = '👁️';
-    }
-  }
+  function syncGatekeeperBranding() {}
+  function checkGatekeeperStatus() {}
+  function submitGatekeeperPwd() {}
+  function toggleGatekeeperEye() {}
   
   /* ==========================================================================
      🛡️ 防御装甲 1：全局异常隔离吸震器
@@ -1652,6 +1608,28 @@
     renderPlayerChips();
     renderScheduleTable();
     renderLeaderboardAndProgress();
+  }
+
+  function renderPlayerChips() {
+    const bar = document.getElementById('playerFilterBar');
+    const players = getAllActivePlayers();
+    if (!bar) return;
+
+    if (players.length === 0) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+
+    const isAllActive = (!activeFilterPlayers || activeFilterPlayers.size === 0);
+    let html = `<span class="filter-label">🔍 选手：</span>`;
+    html += `<span class="player-chip ${isAllActive ? 'active' : ''}" onclick="resetPlayerFilter()">全部</span>`;
+    
+    players.forEach(p => {
+      const isSelected = activeFilterPlayers ? activeFilterPlayers.has(p) : false;
+      html += `<span class="player-chip ${isSelected ? 'active' : ''}" onclick="togglePlayerFilter('${escapeAttr(p)}')">${escapeHtml(p)}</span>`;
+    });
+    bar.innerHTML = html;
   }
 
   /* ==========================================================================
