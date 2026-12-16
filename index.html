@@ -672,9 +672,9 @@
   <div id="editable-content">
     <div class="header">
       <div class="brand-section">
-        <label for="logoFileInput" class="logo-wrapper" title="点击更换Logo" style="cursor:pointer;">
-          <img id="companyLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18' fill='rgba(52,211,153,0.3)'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.2)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='5' fill='%23fde047'/></svg>" style="max-height:56px; max-width:200px; object-fit:contain;">
-        </label>
+        <div class="logo-wrapper" title="点击更换Logo" style="cursor:pointer;" onclick="document.getElementById('logoFileInput').click()">
+          <img id="companyLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18' fill='rgba(52,211,153,0.3)'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.2)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='5' fill='#fde047'/></svg>" style="max-height:56px; max-width:200px; object-fit:contain; display:block;">
+        </div>
         <div class="company-name" id="brandName">球个乐羽毛球</div>
         <div class="company-slogan" id="brandSlogan">⚡ 挥拍充气 · 上班发力</div>
       </div>
@@ -1793,31 +1793,237 @@ function handleLogoUpload(event) {
     renderAll();
   }
 
-  function exportBattlePoster() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1920;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#064e3b';
-    ctx.fillRect(0, 0, 1080, 1920);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 60px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('🏸 球个乐 · 比赛战报', 540, 300);
-    deliverGeneratedImage(canvas.toDataURL('image/png'), 'poster.png');
+  /* ==========================================================================
+     🖼️ 1240×1754 A4标准单页秩序册打印引擎 (含真实朱砂官印、大号双记分框与让分指引)
+     ========================================================================== */
+  function exportScheduleText() {
+    try {
+      if (!appState.schedule || appState.schedule.length === 0) {
+        alert('当前暂无赛程表，请先使用智能排阵！');
+        return;
+      }
+      const isSingle = (appState.courtCount === 1);
+      const pointsCap = (appState.rulesConfig?.pointsCap || '15分制（抢15）').trim();
+      const fullTitle = '球个乐羽毛球 · 多人轮转赛';
+      const slogan = '⚡ 挥拍充气 · 上班发力';
+
+      const width = 1240, height = 1754;
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+
+      // 顶部绿带
+      ctx.fillStyle = '#064e3b';
+      ctx.fillRect(40, 20, width - 80, 5);
+
+      // 标题
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(fullTitle, 40, 75);
+
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(`${slogan}  |  ${pointsCap} · ${isSingle ? '单场地' : '双场地'}`, 40, 105);
+
+      // 🏛️ 正统国标朱砂官印
+      ctx.save();
+      ctx.translate(width - 320, 75);
+      ctx.rotate(-12 * Math.PI / 180);
+      ctx.beginPath();
+      ctx.arc(0, 0, 42, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(217, 56, 41, 0.88)';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillStyle = 'rgba(217, 56, 41, 0.88)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('球个乐', 0, 0);
+      ctx.restore();
+
+      // 表格排版
+      const headerHeight = 160, footerHeight = 140, thHeight = 40;
+      const totalRounds = appState.schedule.length;
+      const rowHeight = Math.floor((height - headerHeight - footerHeight - thHeight) / totalRounds);
+      const tableTop = headerHeight;
+
+      const colX = isSingle ? [40, 140, 920, width - 40] : [40, 130, 570, 1010, width - 40];
+
+      // 表头
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(40, tableTop, width - 80, thHeight);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(40, tableTop, width - 80, thHeight);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('轮次', (colX[0] + colX[1]) / 2, tableTop + 24);
+      ctx.fillStyle = '#059669';
+      ctx.fillText('🟢 场地 1 (场次 / 对阵 / 记分)', (colX[1] + colX[2]) / 2, tableTop + 24);
+      if (!isSingle) {
+        ctx.fillStyle = '#0284c7';
+        ctx.fillText('🔵 场地 2 (场次 / 对阵 / 记分)', (colX[2] + colX[3]) / 2, tableTop + 24);
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('本轮候场', (colX[3] + colX[4]) / 2, tableTop + 24);
+      } else {
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('本轮候场', (colX[2] + colX[3]) / 2, tableTop + 24);
+      }
+
+      // 逐轮绘制
+      let curY = tableTop + thHeight;
+      appState.schedule.forEach((r, idx) => {
+        if (idx % 2 === 1) {
+          ctx.fillStyle = '#fafbfc';
+          ctx.fillRect(40, curY, width - 80, rowHeight);
+        }
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(40, curY, width - 80, rowHeight);
+
+        // 轮次
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`第${r.round}轮`, (colX[0] + colX[1]) / 2, curY + rowHeight / 2 + 5);
+
+        // 场次对决绘制
+        const drawMatch = (m, startX, endX, isC1) => {
+          if (!m) return;
+          const cX = (startX + endX) / 2;
+          ctx.fillStyle = isC1 ? '#047857' : '#0369a1';
+          ctx.font = '600 11px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`第${m.num}场`, startX + 10, curY + 16);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 15px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(m.t1, cX - 45, curY + rowHeight / 2 + 5);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('VS', cX, curY + rowHeight / 2 + 5);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 15px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(m.t2, cX + 45, curY + rowHeight / 2 + 5);
+
+          // 记分方框
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(cX - 38, curY + rowHeight / 2 - 12, 28, 24);
+          ctx.strokeRect(cX + 10, curY + rowHeight / 2 - 12, 28, 24);
+          if (m.s1) { ctx.fillText(m.s1, cX - 24, curY + rowHeight / 2 + 5); }
+          if (m.s2) { ctx.fillText(m.s2, cX + 24, curY + rowHeight / 2 + 5); }
+        };
+
+        if (isSingle) {
+          drawMatch(r.m1, colX[1], colX[2], true);
+        } else {
+          drawMatch(r.m1, colX[1], colX[2], true);
+          drawMatch(r.m2, colX[2], colX[3], false);
+        }
+        curY += rowHeight;
+      });
+
+      // 底部指引
+      ctx.fillStyle = '#fffdf7';
+      ctx.fillRect(40, height - 120, width - 80, 50);
+      ctx.strokeStyle = '#fde68a';
+      ctx.strokeRect(40, height - 120, width - 80, 50);
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = 'bold 12.5px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('📌 执裁让分细则：双方选手若含让分种子，登场按净差额开局让分。', 55, height - 90);
+
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'right';
+      ctx.fillText('思之所向·行之必达 · © 2026 SODA—达！', width - 55, height - 90);
+
+      deliverGeneratedImage(canvas.toDataURL('image/png'), 'ordersheet.png');
+    } catch (e) {
+      alert('导出秩序册出错: ' + e.message);
+    }
   }
 
-  function exportScheduleText() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1240;
-    canvas.height = 1754;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, 1240, 1754);
-    ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 40px sans-serif';
-    ctx.fillText('🏸 秩序册打印单', 100, 150);
-    deliverGeneratedImage(canvas.toDataURL('image/png'), 'ordersheet.png');
+  /* ==========================================================================
+     📸 9:16 极光高能运动战报海报引擎 (含榜单全员排名与微晶底台)
+     ========================================================================== */
+  function exportBattlePoster() {
+    try {
+      const { ranked } = calculateStats();
+      if (!ranked || ranked.length === 0) {
+        alert('当前暂无比赛战况！');
+        return;
+      }
+
+      const width = 1080, height = 1920;
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      // 背景深色极光
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, '#064e3b');
+      bgGrad.addColorStop(0.6, '#042f2e');
+      bgGrad.addColorStop(1, '#021e17');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // 标题区
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 42px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('球个乐羽毛球 · 比赛战报', width / 2, 140);
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('⚡ 挥拍充气 · 上班发力', width / 2, 185);
+
+      // 榜单卡片
+      let startY = 280;
+      ranked.slice(0, 10).forEach((p, idx) => {
+        ctx.fillStyle = (idx === 0) ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255, 255, 255, 0.06)';
+        ctx.fillRect(100, startY, width - 200, 95);
+        ctx.strokeStyle = (idx === 0) ? '#f59e0b' : 'rgba(255, 255, 255, 0.12)';
+        ctx.strokeRect(100, startY, width - 200, 95);
+
+        ctx.fillStyle = (idx === 0) ? '#fde047' : '#ffffff';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`NO.${idx + 1}  ${p.name}`, 140, startY + 58);
+
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 26px monospace';
+        ctx.fillText(`${p.wins}胜 ${p.losses}负  (${p.diff > 0 ? '+' : ''}${p.diff}分)`, width - 140, startY + 58);
+
+        startY += 115;
+      });
+
+      // 底部微晶台
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.fillRect(200, height - 260, width - 400, 150);
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.4)';
+      ctx.strokeRect(200, height - 260, width - 400, 150);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('思之所向·行之必达 · © 2026 SODA—达！', width / 2, height - 170);
+
+      deliverGeneratedImage(canvas.toDataURL('image/png'), 'battle-poster.png');
+    } catch (e) {
+      alert('导出战报出错: ' + e.message);
+    }
   }
 
   function deliverGeneratedImage(url, name) {
