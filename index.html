@@ -1605,14 +1605,12 @@
       }
 
       renderAll();
-    // 🟢 替换为以下新代码：
-          checkGatekeeperStatus();
 
-          // 📱 首屏启动强制应用视窗互斥隔离 (手机端默认纯净聚焦赛程执法)
-          if (window.innerWidth <= 900) {
-            switchAdminMobileTab('schedule', false);
-          }
-        } catch (initErr) {
+      // 📱 首屏启动强制应用视窗互斥隔离 (手机端默认纯净聚焦赛程执法)
+      if (window.innerWidth <= 900) {
+        switchAdminMobileTab('schedule', false);
+      }
+    } catch (initErr) {
       console.error('[球个乐·初始化异常自愈]', initErr);
       try { renderAll(); } catch (e) {}
     }
@@ -1650,33 +1648,10 @@
   }
 
   function renderAll() {
-    function renderAll() {
     renderRulesCards();
     renderPlayerChips();
     renderScheduleTable();
     renderLeaderboardAndProgress();
-  }
-
-  function renderPlayerChips() {
-    const bar = document.getElementById('playerFilterBar');
-    const players = getAllActivePlayers();
-    if (!bar) return;
-
-    if (players.length === 0) {
-      bar.style.display = 'none';
-      return;
-    }
-    bar.style.display = 'flex';
-
-    const isAllActive = (!activeFilterPlayers || activeFilterPlayers.size === 0);
-    let html = `<span class="filter-label">🔍 选手：</span>`;
-    html += `<span class="player-chip ${isAllActive ? 'active' : ''}" onclick="resetPlayerFilter()">全部</span>`;
-    
-    players.forEach(p => {
-      const isSelected = activeFilterPlayers ? activeFilterPlayers.has(p) : false;
-      html += `<span class="player-chip ${isSelected ? 'active' : ''}" onclick="togglePlayerFilter('${escapeAttr(p)}')">${escapeHtml(p)}</span>`;
-    });
-    bar.innerHTML = html;
   }
 
   /* ==========================================================================
