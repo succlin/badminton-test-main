@@ -725,34 +725,6 @@
 
 
 
-<!-- 🔐 门禁全屏锁 -->
-<div id="gatekeeperOverlay">
-  <div class="gatekeeper-card" id="gatekeeperCard">
-    <div class="brand-section">
-      <div class="logo-wrapper" style="min-height: 56px; max-height: 70px; margin-bottom: 8px;">
-        <svg class="company-logo" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="6" style="width:52px; height:52px;">
-          <circle cx="50" cy="36" r="18" fill="rgba(52,211,153,0.3)"/>
-          <path d="M32 44 L16 80 L84 80 L68 44 Z" fill="rgba(255,255,255,0.2)"/>
-          <line x1="50" y1="36" x2="50" y2="80"/>
-          <circle cx="50" cy="85" r="5" fill="#fde047"/>
-        </svg>
-      </div>
-      <div class="company-name" id="gatekeeperBrandName">球个乐羽毛球</div>
-      <div class="company-slogan" id="gatekeeperBrandSlogan">⚡ 挥拍充气 · 上班发力</div>
-    </div>
-    <div style="margin: 18px 0 10px; display: flex; flex-direction: column; gap: 8px; width: 100%;">
-      <input type="password" id="gatekeeperPwdInput" class="roster-input" style="text-align: center; height: 42px;" placeholder="请输入赛事看板访问密码" onkeyup="if(event.key==='Enter') submitGatekeeperPwd()">
-      <div id="gatekeeperErrorTip" style="display:none; color:#fca5a5; font-size:12px;">❌ 密码不匹配，请重新输入！</div>
-      <button type="button" class="btn btn-smart" style="height: 42px; font-size: 14px;" onclick="submitGatekeeperPwd()">🔓 开启赛事看板</button>
-    </div>
-    <div class="custom-footer" style="padding: 0;">
-      <span class="footer-slogan">思之所向·行之必达</span>
-      <span style="color: rgba(255,255,255,0.4);">·</span>
-      <span class="footer-copy" style="color: rgba(255,255,255,0.65);">© 2026 SODA—达！</span>
-    </div>
-  </div>
-</div>
-
 <div class="app-viewport">
   <div id="editable-content">
     <!-- 👑 品牌横幅 -->
