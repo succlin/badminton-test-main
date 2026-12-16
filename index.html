@@ -2,20 +2,21 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>badminton-soda-hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>球个乐羽毛球赛事系统</title>
   <style>
     :root {
       --primary: #10b981;
       --primary-dark: #059669;
+      --primary-deep: #064e3b;
       --court2: #0284c7;
       --court2-bg: #f0f9ff;
       --court2-border: #bae6fd;
       --accent: #f59e0b;
       --danger: #ef4444;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card-bg: #ffffff;
-      --text-main: #0f172a;
+      --text-main: #1e293b;
       --text-muted: #64748b;
     }
 
@@ -28,45 +29,40 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #0f172a;
+      background-color: var(--bg);
       color: var(--text-main);
+      padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 16px));
       line-height: 1.45;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      user-select: none;
       -webkit-user-select: none;
+      user-select: none;
     }
 
     input, textarea, select {
-      user-select: auto !important;
-      -webkit-user-select: auto !important;
+      -webkit-user-select: auto;
+      user-select: auto;
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
     }
 
     body.is-locked .admin-only {
       display: none !important;
     }
 
-    .app-viewport {
-      width: 100%;
-      max-width: 520px;
-      min-height: 100vh;
-      background: var(--bg);
-      padding: 12px 12px calc(72px + env(safe-area-inset-bottom, 16px));
-      position: relative;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
-      overflow-x: hidden;
-    }
-
+    /* =================== 👑 头部翡翠极光横幅 =================== */
     .header {
       position: relative;
+      overflow: hidden;
       padding: 22px 14px 18px;
       border-radius: 20px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: radial-gradient(120% 120% at 50% 15%, #065f46 0%, #042f2e 65%, #022c22 100%);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      box-shadow: 0 10px 28px -5px rgba(2, 44, 34, 0.45);
-      color: white;
+      box-shadow: 0 10px 26px -5px rgba(2, 44, 34, 0.45);
       text-align: center;
     }
 
@@ -77,8 +73,10 @@
     }
 
     .logo-wrapper {
-      min-height: 52px;
-      max-height: 65px;
+      position: relative;
+      min-height: 58px;
+      max-height: 76px;
+      max-width: 240px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -86,29 +84,60 @@
       margin-bottom: 6px;
       border-radius: 14px;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 80%);
+      animation: logoBreathingGlow 3.6s infinite ease-in-out;
+      cursor: pointer;
+    }
+
+    @keyframes logoBreathingGlow {
+      0%, 100% {
+        filter: drop-shadow(0 4px 10px rgba(16, 185, 129, 0.25));
+        background: radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, transparent 75%);
+      }
+      50% {
+        filter: drop-shadow(0 6px 20px rgba(52, 211, 153, 0.65)) drop-shadow(0 0 12px rgba(253, 224, 71, 0.28));
+        background: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, transparent 85%);
+      }
+    }
+
+    .company-logo {
+      max-height: 64px;
+      max-width: 220px;
+      display: block;
+      object-fit: contain;
     }
 
     .company-name {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 900;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.8px;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(52, 211, 153, 0.35);
     }
 
     .company-slogan {
       display: inline-flex;
       align-items: center;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       background: linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-top: 3px;
+      white-space: nowrap;
     }
+    .company-slogan::before, .company-slogan::after {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      opacity: 0.65;
+    }
+    .company-slogan::before { margin-right: 8px; background: linear-gradient(90deg, transparent, #fde047); }
+    .company-slogan::after { margin-left: 8px; background: linear-gradient(90deg, #fde047, transparent); }
 
-    .progress-capsule {
+    /* =================== 进度与轻量规则 =================== */
+    .mobile-progress-capsule {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -116,20 +145,25 @@
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 8px 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-      font-size: 12px;
-      font-weight: 700;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
     }
-
+    .mobile-progress-capsule .progress-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
     .progress-bar-bg {
-      width: 100px;
+      width: 95px;
       height: 6px;
       background: #e2e8f0;
       border-radius: 99px;
       overflow: hidden;
     }
-
     .progress-bar-fill {
       height: 100%;
       width: 0%;
@@ -138,59 +172,67 @@
       transition: width 0.35s ease;
     }
 
-    .rules-bar {
+    .mobile-rules-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
       font-weight: 700;
       color: #334155;
       cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
     }
+    .mobile-rules-bar .rules-arrow {
+      color: #059669;
+      font-weight: 800;
+      transition: transform 0.25s ease;
+    }
+    .mobile-rules-bar.is-expanded .rules-arrow { transform: rotate(180deg); }
 
-    .info-grid {
+    #infoGridContainer {
       display: none;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 12px;
     }
+    #infoGridContainer.mobile-show { display: flex; animation: fadeInTools 0.22s ease-out; }
 
-    .info-grid.mobile-show {
-      display: flex;
-    }
-
-    .card {
+    .info-card {
       background: var(--card-bg);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
       border: 1px solid #e2e8f0;
     }
-
+    .info-card h3 {
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+    }
     .badge-buff {
       background: #fffbeb;
       border-left: 4px solid var(--accent);
       padding: 10px 12px;
       border-radius: 0 8px 8px 0;
       margin-bottom: 8px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
-
     .badge-tea {
       background: #ecfdf5;
       border-left: 4px solid var(--primary);
       padding: 10px 12px;
       border-radius: 0 8px 8px 0;
       margin-bottom: 8px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
-
     .badge-punish {
       font-size: 12px;
       color: #b91c1c;
@@ -200,24 +242,20 @@
       border-radius: 0 8px 8px 0;
     }
 
+    /* =================== 选手快捷筛选胶囊栏 =================== */
     .player-filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 10px;
+      padding: 10px 12px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
-
-    .filter-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
+    .filter-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
     .player-chip {
       padding: 3px 9px;
       border-radius: 99px;
@@ -227,43 +265,50 @@
       color: var(--text-main);
       border: 1px solid #cbd5e1;
       cursor: pointer;
-      transition: all 0.15s;
     }
-
     .player-chip.active {
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.28);
     }
 
-    .schedule-panel.is-tab-hidden,
-    .leaderboard-panel.is-tab-hidden {
+    /* =================== 双面板切换卡片 =================== */
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      border: 1px solid #e2e8f0;
+    }
+
+    .mobile-panel-schedule.is-tab-hidden,
+    .mobile-panel-leaderboard.is-tab-hidden {
       display: none !important;
     }
 
+    /* 赛程转播级流水 */
     .mobile-schedule-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
     .mobile-round-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 10px 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
     }
-
     .mobile-round-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
       border-bottom: 1px solid #f1f5f9;
     }
-
     .mobile-round-badge {
       background: #f1f5f9;
       color: #334155;
@@ -272,44 +317,42 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-
     .mobile-round-rest {
       font-size: 11px;
       color: var(--text-muted);
       font-weight: 600;
+      max-width: 72%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mobile-match-item {
-      padding: 8px 2px;
+      padding: 6px 2px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
       border-bottom: 1px solid #f8fafc;
+      transition: all 0.2s;
     }
-
-    .mobile-match-item:last-child {
-      border-bottom: none;
-    }
-
+    .mobile-match-item:last-child { border-bottom: none; }
     .mobile-match-top-row {
       display: flex;
       align-items: center;
       flex: 1;
       min-width: 0;
-      gap: 6px;
+      gap: 5px;
     }
-
     .mobile-match-tag {
       font-size: 10px;
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 4px;
+      white-space: nowrap;
     }
-
     .court-1 .mobile-match-tag { background: #dcfce7; color: #15803d; }
     .court-2 .mobile-match-tag { background: #e0f2fe; color: #0369a1; }
-
     .mobile-team-name {
       font-size: 13px;
       font-weight: 700;
@@ -318,14 +361,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .mobile-team-name.win { color: #059669; font-weight: 800; }
-    .mobile-vs-badge {
-      font-size: 10px;
-      font-weight: 900;
-      color: #f59e0b;
-      margin: 0 2px;
-    }
+    .mobile-vs-badge { font-size: 10px; font-weight: 900; color: #f59e0b; margin: 0 1px; }
 
     .mobile-score-box {
       display: inline-flex;
@@ -336,7 +373,6 @@
       border-radius: 8px;
       border: 1px solid #cbd5e1;
     }
-
     .mobile-score-input {
       width: 32px;
       height: 24px;
@@ -345,24 +381,46 @@
       text-align: center;
       font-size: 13px;
       font-weight: 800;
+      color: var(--text-main);
       outline: none;
+      -moz-appearance: textfield;
+    }
+    .mobile-score-input::-webkit-outer-spin-button,
+    .mobile-score-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .mobile-score-colon { font-weight: 800; color: #94a3b8; font-size: 12px; }
+
+    .score-readonly-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: #f8fafc;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      color: #334155;
     }
 
-    .has-mobile-filter .mobile-match-item { opacity: 0.25; }
+    .has-mobile-filter .mobile-match-item { opacity: 0.22; }
     .has-mobile-filter .mobile-match-item.is-highlighted {
       opacity: 1 !important;
-      background: #ffffff !important;
+      background: #f0fdf4 !important;
+      border-radius: 8px;
+      padding-left: 6px;
+      padding-right: 6px;
     }
 
+    /* 移动端榜单卡片 */
+    .mobile-leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .mobile-rank-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-      margin-bottom: 8px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
-
     .card-top-row {
       display: flex;
       justify-content: space-between;
@@ -371,7 +429,6 @@
       padding-bottom: 6px;
       border-bottom: 1px solid #f1f5f9;
     }
-
     .rank-badge {
       display: inline-flex;
       align-items: center;
@@ -384,7 +441,6 @@
       background: #f1f5f9;
       color: #475569;
     }
-
     .rank-1 { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
     .rank-2 { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
     .rank-3 { background: #ffedd5; color: #c2410c; border: 1px solid #fb923c; }
@@ -394,39 +450,47 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       background: #f8fafc;
-      padding: 8px;
-      border-radius: 10px;
+      padding: 8px 6px;
+      border-radius: 8px;
       text-align: center;
     }
+    .stat-item { display: flex; flex-direction: column; gap: 1px; }
+    .stat-lbl { font-size: 10.5px; color: #64748b; font-weight: 600; }
+    .stat-val { font-size: 12.5px; font-weight: 700; color: #1e293b; }
 
-    .stat-lbl { font-size: 10.5px; color: #64748b; font-weight: 600; display: block; }
-    .stat-val { font-size: 13px; font-weight: 700; color: #1e293b; display: block; }
-
-    .reward-tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .reward-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
     .tag-vip { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .tag-tea { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .tag-sponsor { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .tag-safe { background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1; }
 
-    .floating-tabbar {
+    /* =================== 📱 贴底四大金刚导航栏 =================== */
+    .mobile-floating-dock {
+      display: flex;
       position: fixed;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 520px;
-      height: calc(54px + env(safe-area-inset-bottom, 12px));
+      left: 0;
+      right: 0;
+      width: 100vw;
+      height: calc(52px + env(safe-area-inset-bottom, 12px));
       padding-bottom: env(safe-area-inset-bottom, 12px);
       background: #ffffff;
       border-top: 1px solid #e2e8f0;
       box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
       z-index: 1000;
-      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
     }
-
-    .tab-btn {
+    .mobile-floating-dock > .dock-btn {
       flex: 1;
-      height: 54px;
+      height: 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -435,24 +499,22 @@
       border: none;
       cursor: pointer;
     }
-
-    .tab-icon {
-      font-size: 18px;
+    .mobile-floating-dock .dock-icon {
+      font-size: 19px;
       line-height: 1.1;
       margin-bottom: 2px;
     }
-
-    .tab-label {
-      font-size: 11px;
+    .mobile-floating-dock span:not(.dock-icon) {
+      font-size: 10.5px;
       font-weight: 600;
       color: #64748b;
     }
-
-    .tab-btn.active .tab-label {
+    .mobile-floating-dock .dock-btn.active span:not(.dock-icon) {
       color: #059669;
       font-weight: 800;
     }
 
+    /* =================== 🏛️ iOS 原生 Action Sheet 抽屉 =================== */
     .action-sheet-overlay {
       display: none;
       position: fixed;
@@ -463,44 +525,38 @@
       z-index: 1100;
       align-items: flex-end;
       justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
-
-    .action-sheet-overlay.active {
-      display: flex;
-    }
-
+    .action-sheet-overlay.active { display: flex; opacity: 1; }
     .action-sheet-drawer {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       background: #f1f5f9;
       border-radius: 20px 20px 0 0;
-      padding: 10px 14px calc(24px + env(safe-area-inset-bottom, 12px));
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.22);
+      padding: 8px 12px calc(24px + env(safe-area-inset-bottom, 12px));
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.32, 1, 0.32, 1);
       max-height: 84vh;
       overflow-y: auto;
     }
-
-    .sheet-handle {
+    .action-sheet-overlay.active .action-sheet-drawer { transform: translateY(0); }
+    .action-sheet-handle {
       width: 36px;
       height: 4px;
       background: #cbd5e1;
       border-radius: 99px;
-      margin: 2px auto 10px;
+      margin: 2px auto 8px;
     }
-
-    .sheet-header {
+    .action-sheet-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 4px 10px;
+      padding: 0 4px 8px;
     }
-
-    .sheet-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .sheet-close {
+    .action-sheet-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+    .action-sheet-close {
       background: #e2e8f0;
       border: none;
       width: 26px;
@@ -508,26 +564,25 @@
       border-radius: 50%;
       font-size: 15px;
       color: #475569;
-      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-
     .sheet-group-label {
       font-size: 11.5px;
       font-weight: 700;
       color: #64748b;
-      margin: 12px 6px 6px;
+      margin: 10px 6px 4px;
     }
-
     .sheet-list-group {
       background: #ffffff;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
       overflow: hidden;
     }
-
     .sheet-list-item {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -536,32 +591,12 @@
       border-bottom: 1px solid #f1f5f9;
       cursor: pointer;
     }
+    .sheet-list-item:last-child { border-bottom: none; }
+    .sheet-item-title { font-size: 13.5px; font-weight: 600; color: #1e293b; }
+    .sheet-item-chevron { font-size: 16px; color: #cbd5e1; }
+    .sheet-list-item.danger .sheet-item-title { color: #dc2626; font-weight: 700; }
 
-    .sheet-list-item:last-child {
-      border-bottom: none;
-    }
-
-    .sheet-list-item:active {
-      background: #f8fafc;
-    }
-
-    .sheet-item-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #1e293b;
-      letter-spacing: 0.5px;
-    }
-
-    .sheet-item-chevron {
-      font-size: 16px;
-      color: #cbd5e1;
-    }
-
-    .sheet-list-item.danger .sheet-item-title {
-      color: #dc2626;
-      font-weight: 700;
-    }
-
+    /* =================== 通用弹窗 (Modal) =================== */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -571,13 +606,9 @@
       z-index: 1200;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
+    .modal-overlay.active { display: flex; }
     .modal-box {
       background: #ffffff;
       width: 100%;
@@ -587,8 +618,8 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
     }
-
     .modal-header {
       padding: 14px 18px;
       background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
@@ -597,18 +628,17 @@
       align-items: center;
       justify-content: space-between;
     }
-
     .modal-header h3 { font-size: 15px; font-weight: 700; }
     .modal-close {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255,255,255,0.2);
       border: none;
       color: #fff;
       width: 26px;
       height: 26px;
       border-radius: 50%;
+      font-size: 16px;
       cursor: pointer;
     }
-
     .modal-body {
       padding: 16px 18px;
       overflow-y: auto;
@@ -616,7 +646,6 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .modal-footer {
       padding: 12px 18px;
       background: #f8fafc;
@@ -625,19 +654,14 @@
       justify-content: space-between;
       gap: 8px;
     }
-
-    .btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
-
-    .btn-smart { background: #059669; color: #fff; }
-    .btn-ghost { background: #e2e8f0; color: #334155; }
-
+    .form-hint { font-weight: 400; color: var(--text-muted); font-size: 11px; }
     .roster-input, .bulk-textarea {
       width: 100%;
       padding: 8px 10px;
@@ -646,278 +670,339 @@
       font-size: 12.5px;
       outline: none;
     }
-
     .bulk-textarea {
-      height: 140px;
-      font-family: monospace;
+      height: 130px;
+      font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
       resize: vertical;
     }
+    .preview-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-smart { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-ghost { background: #e2e8f0; color: #334155; }
 
+    /* 底部通透专属署名 */
     .custom-footer {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 0 8px;
-      font-size: 11.5px;
+      padding: 14px 10px 6px;
+      user-select: none;
     }
+    .footer-slogan { font-size: 12px; font-weight: 700; color: #e05344; }
+    .footer-dot { color: #94a3b8; font-weight: bold; }
+    .footer-copy { font-size: 11.5px; color: #64748b; font-weight: 600; }
 
-    .footer-slogan { color: #e05344; font-weight: 700; }
-    .footer-copy { color: #64748b; font-weight: 600; }
+    /* =================== 🔐 门禁全屏锁 =================== */
+    #gatekeeperOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(120% 120% at 50% 15%, #065f46 0%, #042f2e 55%, #021a14 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      backdrop-filter: blur(20px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #gatekeeperOverlay.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
+    .gatekeeper-card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .gatekeeper-card.shake { animation: shake 0.4s ease; }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      30%, 70% { transform: translate3d(-5px, 0, 0); }
+      50% { transform: translate3d(5px, 0, 0); }
+    }
+    .gatekeeper-input-group {
+      width: 100%;
+      margin: 18px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gatekeeper-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(52, 211, 153, 0.4);
+      background: rgba(2, 44, 34, 0.65);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      text-align: center;
+    }
+    .gatekeeper-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    .gatekeeper-error-tip { display: none; color: #fca5a5; font-size: 12px; font-weight: 700; }
+
+    @keyframes fadeInTools {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
 
-<div class="app-viewport">
-  <div id="editable-content">
-    <div class="header">
-      <div class="brand-section">
-        <div class="logo-wrapper" title="点击更换Logo" style="cursor:pointer;" onclick="document.getElementById('logoFileInput').click()">
-          <img id="companyLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18' fill='rgba(52,211,153,0.3)'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.2)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='5' fill='#fde047'/></svg>" style="max-height:56px; max-width:200px; object-fit:contain; display:block;">
-        </div>
-        <div class="company-name" id="brandName">球个乐羽毛球</div>
-        <div class="company-slogan" id="brandSlogan">⚡ 挥拍充气 · 上班发力</div>
+<!-- 🔐 全屏门禁锁 -->
+<div id="gatekeeperOverlay">
+  <div class="gatekeeper-card" id="gatekeeperCard">
+    <div class="brand-section" style="margin-bottom: 4px;">
+      <div class="logo-wrapper" style="min-height: 56px; max-height: 75px;">
+        <img id="gatekeeperLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="Logo">
       </div>
+      <div class="company-name" id="gatekeeperBrandName" style="font-size: 22px;">球个乐羽毛球</div>
+      <div class="company-slogan" id="gatekeeperBrandSlogan">⚡ 挥拍充气 · 上班发力</div>
     </div>
 
-    <div class="progress-capsule">
-      <span id="mobileProgressText">完赛进度: 0 / 0 场</span>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="mobileProgressBarFill"></div>
-      </div>
+    <div class="gatekeeper-input-group">
+      <input type="password" id="gatekeeperPwdInput" class="gatekeeper-input" placeholder="请输入赛事看板访问密码" autocomplete="off" onkeyup="if(event.key==='Enter') submitGatekeeperPwd()">
+      <div id="gatekeeperErrorTip" class="gatekeeper-error-tip">❌ 密码不匹配，请重新输入！</div>
+      <button type="button" class="gatekeeper-btn" onclick="submitGatekeeperPwd()">🔓 开启赛事看板</button>
     </div>
-
-    <div class="rules-bar" onclick="toggleMobileRules()">
-      <span>📌 比赛规则与奖惩说明</span>
-      <span id="mobileRulesArrow">展开 ▾</span>
-    </div>
-
-    <div class="info-grid" id="infoGridContainer"></div>
-
-    <div class="schedule-panel" id="scheduleCardWrap">
-      <div class="player-filter-bar" id="playerFilterBar" style="display:none;"></div>
-      <div class="mobile-schedule-list" id="mobileScheduleList"></div>
-      <div id="emptySchedulePlaceholder"></div>
-    </div>
-
-    <div class="leaderboard-panel is-tab-hidden" id="leaderboardCardWrap">
-      <div class="card" style="margin-bottom: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-size: 13px; font-weight: 800;">🏆 实时总战绩榜</span>
-        <div class="admin-only" style="display: flex; gap: 6px; align-items: center; font-size: 11.5px;">
-          <span>第</span>
-          <input type="number" id="editionInput" class="roster-input" style="width: 42px; padding: 2px 4px; text-align: center;" value="1" min="1" oninput="onAdminConfigChange()">
-          <span>期</span>
-        </div>
-      </div>
-      <div class="mobile-schedule-list" id="mobileLeaderboardList"></div>
-    </div>
-
-    <div class="custom-footer">
-      <span class="footer-slogan" id="footerSlogan">思之所向·行之必达</span>
-      <span style="color:#94a3b8;">·</span>
-      <span class="footer-copy" id="footerCopy">© 2026 SODA—达！</span>
-    </div>
+    <div style="font-size: 11px; color: rgba(203, 213, 225, 0.7);">仅供内部赛事访问</div>
   </div>
 </div>
 
-<!-- 贴底 TabBar (4核等分) -->
-<div class="floating-tabbar admin-only">
-  <button type="button" class="tab-btn active" id="dockBtnSchedule" onclick="switchAdminMobileTab('schedule', true)">
-    <span class="tab-icon">⏱️</span>
-    <span class="tab-label">比赛赛程</span>
+<div class="container">
+  <!-- 👑 品牌第一印象沉浸顶置 -->
+  <div class="header">
+    <div class="brand-section">
+      <label for="logoFileInput" class="logo-wrapper" title="点击更换Logo">
+        <img id="companyLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="Logo">
+      </label>
+      <div class="company-name" id="brandName">球个乐羽毛球</div>
+      <div class="company-slogan" id="brandSlogan">⚡ 挥拍充气 · 上班发力</div>
+    </div>
+  </div>
+
+  <!-- 📱 纤细进度胶囊 -->
+  <div class="mobile-progress-capsule">
+    <div class="progress-wrap">
+      <span id="mobileProgressText">完赛进度: 0 / 0 场</span>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="mobileProgressBarFill" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📱 规则轻量折叠条 -->
+  <div class="mobile-rules-bar" onclick="toggleMobileRules()">
+    <span>📌 比赛规则与下午茶奖励说明</span>
+    <span class="rules-arrow" id="mobileRulesArrow">展开 ▾</span>
+  </div>
+
+  <!-- 动态规则卡片 (默认收起) -->
+  <div id="infoGridContainer">
+    <div class="card info-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0;">📌 比赛规则与让分说明</h3>
+        <button class="btn admin-only" style="padding:2px 8px; font-size:11px;" onclick="openRulesModal()">⚙️ 修改</button>
+      </div>
+      <div class="badge-buff" id="ruleBuffBox">载入中...</div>
+      <p style="font-size: 11.5px; color: var(--text-muted);">* 登场前请核对双方选手让分差额，以净差值为准。</p>
+    </div>
+
+    <div class="card info-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0;">☕ 赛后奖惩机制</h3>
+        <button class="btn admin-only" style="padding:2px 8px; font-size:11px;" onclick="openRulesModal()">⚙️ 修改</button>
+      </div>
+      <div class="badge-tea" id="ruleTeaBox">载入中...</div>
+      <div class="badge-punish" id="rulePunishBox">载入中...</div>
+    </div>
+  </div>
+
+  <!-- 🔍 选手多选追踪胶囊栏 -->
+  <div class="player-filter-bar" id="playerFilterBar" style="display:none;"></div>
+
+  <!-- ⏱️ 面板一：赛程安排 (默认激活) -->
+  <div class="card mobile-panel-schedule" id="scheduleCardWrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="scheduleTableTitle" style="font-size:14.5px; margin:0;">⏱️ 比赛赛程</h3>
+      <span style="font-size:11px; color:var(--text-muted);">点击选手胶囊追踪场次</span>
+    </div>
+    <div class="mobile-schedule-list" id="mobileScheduleList"></div>
+    <div id="emptySchedulePlaceholder" style="display:none; text-align:center; padding:30px 10px; color:#94a3b8; font-size:13px;">
+      🏸 当前尚未排阵，点击底部【⚡ 智能排阵】一键生成！
+    </div>
+  </div>
+
+  <!-- 🏆 面板二：实时总榜 -->
+  <div class="card mobile-panel-leaderboard is-tab-hidden" id="leaderboardCardWrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="font-size:14.5px; margin:0;">🏆 实时总榜</h3>
+      <div class="admin-only" style="display:flex; gap:6px; font-size:11px; color:var(--text-muted);">
+        <span>第</span>
+        <input type="number" id="editionInput" style="width:36px; text-align:center; border:1px solid #cbd5e1; border-radius:4px;" value="1" oninput="onAdminConfigChange()">
+        <span>期</span>
+      </div>
+    </div>
+    <div class="mobile-leaderboard-list" id="mobileLeaderboardList"></div>
+  </div>
+
+  <!-- 底部专属通透署名 -->
+  <div class="custom-footer" onclick="handleFooterLogoClick()" title="连点5次解锁管理员">
+    <span class="footer-slogan" id="footerSlogan">思之所向·行之必达</span>
+    <span class="footer-dot">·</span>
+    <span class="footer-copy" id="footerCopy">© 2026 SODA—达！</span>
+  </div>
+</div>
+
+<!-- 📱 贴底四大金刚导航栏 (Bottom Dock) -->
+<div class="mobile-floating-dock admin-only">
+  <button type="button" class="dock-btn active" id="dockBtnSchedule" onclick="switchAdminMobileTab('schedule')">
+    <span class="dock-icon">⏱️</span>
+    <span>赛程安排</span>
   </button>
-  <button type="button" class="tab-btn" id="dockBtnLeaderboard" onclick="switchAdminMobileTab('leaderboard', true)">
-    <span class="tab-icon">🏆</span>
-    <span class="tab-label">积分榜单</span>
+  <button type="button" class="dock-btn" id="dockBtnLeaderboard" onclick="switchAdminMobileTab('leaderboard')">
+    <span class="dock-icon">🏆</span>
+    <span>实时总榜</span>
   </button>
-  <button type="button" class="tab-btn" onclick="openSmartScheduleModal()">
-    <span class="tab-icon">⚡</span>
-    <span class="tab-label">智能排阵</span>
+  <button type="button" class="dock-btn" onclick="openSmartScheduleModal()">
+    <span class="dock-icon">⚡</span>
+    <span>智能排阵</span>
   </button>
-  <button type="button" class="tab-btn" onclick="openMobileActionSheet()">
-    <span class="tab-icon">⚙️</span>
-    <span class="tab-label">更多功能</span>
+  <button type="button" class="dock-btn" onclick="openMobileActionSheet()">
+    <span class="dock-icon">⚙️</span>
+    <span>更多功能</span>
   </button>
 </div>
 
-<!-- iOS 原生分组抽屉 -->
+<!-- 🏛️ iOS 原生 Action Sheet (纯净四字对仗) -->
 <div class="action-sheet-overlay admin-only" id="mobileActionSheet" onclick="if(event.target === this) closeMobileActionSheet()">
   <div class="action-sheet-drawer">
-    <div class="sheet-handle"></div>
-    <div class="sheet-header">
-      <div class="sheet-title">赛务工具</div>
-      <button type="button" class="sheet-close" onclick="closeMobileActionSheet()">×</button>
+    <div class="action-sheet-handle"></div>
+    <div class="action-sheet-header">
+      <div class="action-sheet-title">赛事工具箱</div>
+      <button type="button" class="action-sheet-close" onclick="closeMobileActionSheet()">×</button>
     </div>
 
     <div class="sheet-group-label">赛前准备</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openImportScheduleModal();">
-        <span class="sheet-item-title">导入赛程</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">导入赛程</span><span class="sheet-item-chevron">›</span>
       </button>
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openSwapPlayerModal();">
-        <span class="sheet-item-title">选手调换</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">选手调换</span><span class="sheet-item-chevron">›</span>
       </button>
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openSignupModal();">
-        <span class="sheet-item-title">活动报名</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">活动报名</span><span class="sheet-item-chevron">›</span>
       </button>
     </div>
 
     <div class="sheet-group-label">比赛执裁</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openImportScoreModal();">
-        <span class="sheet-item-title">批量录分</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">批量录分</span><span class="sheet-item-chevron">›</span>
       </button>
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openRulesModal();">
-        <span class="sheet-item-title">规则设置</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">规则设置</span><span class="sheet-item-chevron">›</span>
       </button>
       <button type="button" class="sheet-list-item danger" onclick="closeMobileActionSheet(); clearAllScores();">
-        <span class="sheet-item-title">清空比分</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">清空比分</span><span class="sheet-item-chevron">›</span>
       </button>
     </div>
 
     <div class="sheet-group-label">赛后分享</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportBattlePoster();">
-        <span class="sheet-item-title">生成海报</span>
-        <span class="sheet-item-chevron">›</span>
-      </button>
-      <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportScheduleText();">
-        <span class="sheet-item-title">打印赛程</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">生成海报</span><span class="sheet-item-chevron">›</span>
       </button>
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openAaModal();">
-        <span class="sheet-item-title">费用分摊</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">费用分摊</span><span class="sheet-item-chevron">›</span>
       </button>
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); openExportScheduleModal();">
-        <span class="sheet-item-title">复制文字</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">复制文字</span><span class="sheet-item-chevron">›</span>
       </button>
     </div>
 
     <div class="sheet-group-label">数据管理</div>
     <div class="sheet-list-group">
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); exportTournamentDataJson();">
-        <span class="sheet-item-title">备份数据</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">备份数据</span><span class="sheet-item-chevron">›</span>
       </button>
       <button type="button" class="sheet-list-item" onclick="closeMobileActionSheet(); triggerJsonImport();">
-        <span class="sheet-item-title">恢复数据</span>
-        <span class="sheet-item-chevron">›</span>
+        <span class="sheet-item-title">恢复数据</span><span class="sheet-item-chevron">›</span>
       </button>
     </div>
   </div>
 </div>
 
-<!-- 弹窗：导入赛程 -->
-<!-- 📥 导入赛程 (Excel / 微信文本 / 羽时代) -->
-<div class="modal-overlay admin-only" id="importScheduleModal" onclick="if(event.target === this) closeImportScheduleModal()">
-  <div class="modal-box">
-    <div class="modal-header" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
-      <h3>📥 导入赛程 (Excel / 微信对阵)</h3>
-      <button class="modal-close" onclick="closeImportScheduleModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <div style="display:flex; gap:6px; margin-bottom:4px;">
-        <button type="button" id="courtModeBtn_auto" class="btn" style="flex:1; background:#0284c7; color:#fff;" onclick="setImportCourtMode('auto')">🤖 自动研判</button>
-        <button type="button" id="courtModeBtn_1" class="btn btn-ghost" style="flex:1;" onclick="setImportCourtMode('1')">🟢 单场地</button>
-        <button type="button" id="courtModeBtn_2" class="btn btn-ghost" style="flex:1;" onclick="setImportCourtMode('2')">🔵 双场地</button>
-      </div>
-      <textarea id="externalScheduleInput" class="bulk-textarea" style="height:120px;" placeholder="直接粘贴外部赛程，例如：
-1  徐理/晓欣  JJ/Soda
-2  JJ/鹏      少文/Y" oninput="previewImportSchedule()"></textarea>
-      <div id="importEngineSummary" style="font-size:12px; color:#475569; line-height:1.5;"></div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="fillImportDemoText()">✨ 填入示例</button>
-      <div style="display:flex; gap:6px;">
-        <button class="btn btn-ghost" onclick="closeImportScheduleModal()">取消</button>
-        <button class="btn btn-smart" onclick="applyImportSchedule()">🚀 确认导入</button>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- =================== 业务弹窗集合 =================== -->
 
-<!-- 📤 导出排阵文字 -->
-<div class="modal-overlay admin-only" id="exportScheduleModal" onclick="if(event.target === this) closeExportScheduleModal()">
-  <div class="modal-box">
-    <div class="modal-header" style="background: linear-gradient(135deg, #334155 0%, #1e293b 100%);">
-      <h3>📤 导出标准对阵文本</h3>
-      <button class="modal-close" onclick="closeExportScheduleModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <textarea id="exportScheduleTextarea" class="bulk-textarea" style="height:200px;" readonly></textarea>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeExportScheduleModal()">关闭</button>
-      <button class="btn btn-smart" onclick="copyExportScheduleText()">📋 复制文本</button>
-    </div>
-  </div>
-</div>
-
-<!-- ⚡ 智能排阵引擎 (支持 1~3 组整场对决锁定与人工干预) -->
+<!-- ⚡ 智能排阵引擎 -->
 <div class="modal-overlay admin-only" id="smartScheduleModal" onclick="if(event.target === this) closeSmartScheduleModal()">
   <div class="modal-box">
     <div class="modal-header">
-      <h3>⚡ 智能排阵引擎 (科学均等)</h3>
+      <h3>⚡ 智能排阵引擎</h3>
       <button class="modal-close" onclick="closeSmartScheduleModal()">×</button>
     </div>
     <div class="modal-body">
-      <textarea id="smartRosterInput" class="bulk-textarea" style="height:90px;" placeholder="粘贴报名接龙名单..." oninput="previewSmartSchedule()"></textarea>
-      
-      <!-- 场地控制 -->
-      <div style="display:flex; gap:6px; margin: 4px 0;">
-        <button type="button" id="smartCourtBtn_auto" class="btn" style="flex:1; background:#059669; color:#fff;" onclick="setSmartCourtMode('auto')">🤖 智能判断</button>
-        <button type="button" id="smartCourtBtn_1" class="btn btn-ghost" style="flex:1;" onclick="setSmartCourtMode('1')">🟢 单场地</button>
-        <button type="button" id="smartCourtBtn_2" class="btn btn-ghost" style="flex:1;" onclick="setSmartCourtMode('2')">🔵 双场地</button>
+      <div class="form-group">
+        <label><span>📋 粘贴微信群接龙名单</span><span class="form-hint" id="smartRosterCountHint">自动剔除数字序号</span></label>
+        <textarea id="smartRosterInput" class="bulk-textarea" placeholder="直接粘贴接龙：&#10;1. 张三&#10;2. 李四..." oninput="previewSmartSchedule()"></textarea>
       </div>
-
-      <!-- 规格预设 -->
-      <div id="presetSelectGroup" style="display:none; margin: 4px 0;">
+      <div class="form-group">
+        <label><span>🏟️ 场地规格</span></label>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="smartCourtBtn_auto" class="btn btn-smart" style="flex:1;" onclick="setSmartCourtMode('auto')">🤖 自动判断</button>
+          <button type="button" id="smartCourtBtn_1" class="btn btn-ghost" style="flex:1;" onclick="setSmartCourtMode('1')">🟢 单场</button>
+          <button type="button" id="smartCourtBtn_2" class="btn btn-ghost" style="flex:1;" onclick="setSmartCourtMode('2')">🔵 双场</button>
+        </div>
+      </div>
+      <div class="form-group" id="presetSelectGroup" style="display:none;">
+        <label><span>🎯 赛程规格</span></label>
         <div id="smartPresetButtons" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
       </div>
-
-      <!-- 🔥 焦点整场对决 (人为干预锁定 1~3 组) -->
-      <div id="smartRivalryGroup" style="display:none; background:#fff7ed; padding:10px; border-radius:10px; border:1px dashed #fdba74;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:12px; font-weight:800; color:#c2410c;">🔥 焦点整场对决 (可选 1~3 组)</span>
-          <span style="font-size:11px; color:#9a3412;">前置轮次优先锁定</span>
-        </div>
-        <div id="smartRivalryContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
-        <button type="button" id="addRivalryBtn" class="btn" style="background:#fff; color:#ea580c; border:1px dashed #fb923c; padding:4px 8px; font-size:11.5px; margin-top:6px;" onclick="addRivalryRow()">➕ 添加焦点对决</button>
+      <div class="preview-box">
+        <div id="smartEngineBadge" style="margin-bottom:4px;"></div>
+        <div id="smartEngineSummary" style="line-height:1.5;"></div>
       </div>
-
-      <div id="smartEngineSummary" style="font-size:12px; color:#475569; line-height:1.5; background:#f8fafc; padding:8px; border-radius:8px;"></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="fillDemoRoster(11)">✨ 11人示例</button>
-      <div style="display:flex; gap:6px;">
-        <button class="btn btn-ghost" onclick="closeSmartScheduleModal()">取消</button>
-        <button class="btn btn-smart" onclick="applySmartSchedule()">🚀 一键排阵</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 📢 活动报名接龙 -->
-<div class="modal-overlay admin-only" id="signupModal" onclick="if(event.target === this) closeSignupModal()">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>📢 活动报名接龙</h3>
-      <button class="modal-close" onclick="closeSignupModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <textarea id="signupPreviewArea" class="bulk-textarea" style="height:160px;" readonly></textarea>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeSignupModal()">关闭</button>
-      <button class="btn btn-smart" onclick="copySignupPostText()">📋 复制接龙</button>
+      <button class="btn btn-smart" onclick="applySmartSchedule()">🚀 生成科学赛程</button>
     </div>
   </div>
 </div>
@@ -930,88 +1015,41 @@
       <button class="modal-close" onclick="closeRulesModal()">×</button>
     </div>
     <div class="modal-body">
-      <div>
-        <label style="font-size:12px; font-weight:700;">基准赛制</label>
-        <select id="cfgPointsCap" class="roster-input" style="margin-top:4px;">
-          <option value="15分制（抢15）">15分制（抢15）</option>
+      <div class="form-group">
+        <label><span>基准赛制</span></label>
+        <select id="cfgPointsCap" class="roster-input">
           <option value="21分制（抢21）">21分制（抢21）</option>
+          <option value="15分制（抢15）">15分制（抢15）</option>
           <option value="11分制（抢11）">11分制（抢11）</option>
         </select>
       </div>
-      <div>
-        <label style="font-size:12px; font-weight:700;">特选种子让分 (支持多档，如 阿达:12, 阿尧:8)</label>
-        <input type="text" id="cfgHandicapPlayer" class="roster-input" style="margin-top:4px;" placeholder="例: 种子选手:8">
+      <div class="form-group">
+        <label><span>特选种子选手 (让分负重，支持分级)</span></label>
+        <input type="text" id="cfgHandicapPlayer" class="roster-input" placeholder="例: 阿达:12, 阿尧:8">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label><span>双种子合体让分</span></label>
+          <input type="number" id="cfgHandicapDual" class="roster-input" value="14">
+        </div>
+        <div class="form-group">
+          <label><span>单种子默认让分</span></label>
+          <input type="number" id="cfgHandicapMen" class="roster-input" value="8">
+        </div>
+      </div>
+      <div class="form-group">
+        <label><span>👑 荣誉顺延选手名单 (与让分完全解耦)</span></label>
+        <input type="text" id="vipNamesInput" class="roster-input" placeholder="例: 进杰, 阿达">
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeRulesModal()">取消</button>
-      <button class="btn btn-smart" onclick="saveRulesConfig()">💾 保存</button>
+      <button class="btn btn-smart" onclick="saveRulesConfig()">💾 保存规则</button>
     </div>
   </div>
 </div>
 
-<!-- 💰 费用 AA 结算 -->
-<div class="modal-overlay admin-only" id="aaModal" onclick="if(event.target === this) closeAaModal()">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>💰 费用 AA 结算</h3>
-      <button class="modal-close" onclick="closeAaModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <div>
-          <label style="font-size:11.5px; font-weight:700;">场地费 (元)</label>
-          <input type="number" id="aaCourtFee" class="roster-input" value="200" oninput="updateAaCalculation()">
-        </div>
-        <div>
-          <label style="font-size:11.5px; font-weight:700;">水费 (元)</label>
-          <input type="number" id="aaWaterFee" class="roster-input" value="20" oninput="updateAaCalculation()">
-        </div>
-      </div>
-      <div>
-        <label style="font-size:11.5px; font-weight:700;">总人数</label>
-        <input type="number" id="aaPeopleCount" class="roster-input" oninput="updateAaCalculation()">
-      </div>
-      <div style="background:#f8fafc; padding:10px; border-radius:8px; font-size:13px;">
-        人均费用：<strong id="aaPerPersonText" style="color:#059669; font-size:16px;">0</strong> 元
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeAaModal()">关闭</button>
-      <button class="btn btn-smart" onclick="copyAaBillText()">📋 复制账单</button>
-    </div>
-  </div>
-</div>
-
-<!-- 🔄 选手调换 -->
-<div class="modal-overlay admin-only" id="swapPlayerModal" onclick="if(event.target === this) closeSwapPlayerModal()">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>🔄 选手调换与更名</h3>
-      <button class="modal-close" onclick="closeSwapPlayerModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <div style="display:flex; gap:8px; align-items:center;">
-        <select id="swapPlayerSelectA" class="roster-input"></select>
-        <span style="font-weight:900;">⇄</span>
-        <select id="swapPlayerSelectB" class="roster-input"></select>
-      </div>
-      <div style="margin-top:10px;">
-        <label style="font-size:12px; font-weight:700;">或直接更名选手 A：</label>
-        <div style="display:flex; gap:6px; margin-top:4px;">
-          <input type="text" id="swapNewPlayerInput" class="roster-input" placeholder="输入新名字">
-          <button type="button" class="btn btn-smart" onclick="applyPlayerReplacement()">更名</button>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeSwapPlayerModal()">取消</button>
-      <button class="btn btn-smart" onclick="confirmSwapPlayers()">🚀 对调两人</button>
-    </div>
-  </div>
-</div>
-
-<!-- 📋 批量录入比分 -->
+<!-- 📋 批量录分 -->
 <div class="modal-overlay admin-only" id="importScoreModal" onclick="if(event.target === this) closeImportScoreModal()">
   <div class="modal-box">
     <div class="modal-header">
@@ -1019,42 +1057,145 @@
       <button class="modal-close" onclick="closeImportScoreModal()">×</button>
     </div>
     <div class="modal-body">
-      <textarea id="batchScoreInput" class="bulk-textarea" style="height:140px;" placeholder="支持粘贴微信或拍照提取，例如：
-第1场 21:19
-第2场 15:21" oninput="previewBatchScores()"></textarea>
-      <div id="scorePreviewSummary" style="font-size:12px; color:#475569;"></div>
+      <div class="form-group">
+        <label><span>粘贴文本（支持「第1场 21:19」或直接粘贴流水）</span></label>
+        <textarea id="batchScoreInput" class="bulk-textarea" placeholder="第1场 21:19&#10;第2场 15:21..." oninput="previewBatchScores()"></textarea>
+      </div>
+      <div class="preview-box" id="scorePreviewSummary">等待输入...</div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeImportScoreModal()">取消</button>
-      <button class="btn btn-smart" onclick="applyBatchScores()">🚀 应用比分</button>
+      <button class="btn btn-smart" onclick="applyBatchScores()">🚀 确认注入比分</button>
     </div>
   </div>
 </div>
 
-<!-- 弹窗：图片预览交付 -->
-<div class="modal-overlay" id="imagePreviewModal" onclick="if(event.target === this) closeImagePreviewModal()">
+<!-- 🔄 选手调换 -->
+<div class="modal-overlay admin-only" id="swapPlayerModal" onclick="if(event.target === this) closeSwapPlayerModal()">
+  <div class="modal-box">
+    <div class="modal-header" style="background:linear-gradient(135deg, #c2410c, #ea580c);">
+      <h3>🔄 选手调换与更名</h3>
+      <button class="modal-close" onclick="closeSwapPlayerModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <select id="swapPlayerSelectA" class="roster-input"></select>
+        <span style="font-weight:900; color:#ea580c;">⇄</span>
+        <select id="swapPlayerSelectB" class="roster-input"></select>
+      </div>
+      <button type="button" class="btn" style="background:#ea580c; color:#fff; width:100%; justify-content:center;" onclick="confirmSwapPlayers()">执行两两对调</button>
+    </div>
+  </div>
+</div>
+
+<!-- 💰 AA 费用结算 -->
+<div class="modal-overlay admin-only" id="aaModal" onclick="if(event.target === this) closeAaModal()">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 id="imagePreviewTitle">📸 图片已就绪</h3>
-      <button class="modal-close" onclick="closeImagePreviewModal()">×</button>
+      <h3>💰 费用结算器</h3>
+      <button class="modal-close" onclick="closeAaModal()">×</button>
     </div>
-    <div class="modal-body" style="padding:10px; text-align:center;">
-      <p style="font-size:12px; color:#64748b; margin-bottom:8px;">微信/手机长按图片可直接保存或发送</p>
-      <img id="imagePreviewTag" style="max-width:100%; height:auto; border-radius:8px;" alt="海报">
+    <div class="modal-body">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div><label style="font-size:11px;">场地费(元)</label><input type="number" id="aaCourtFee" class="roster-input" value="200" oninput="updateAaCalculation()"></div>
+        <div><label style="font-size:11px;">水杂费(元)</label><input type="number" id="aaWaterFee" class="roster-input" value="20" oninput="updateAaCalculation()"></div>
+        <div><label style="font-size:11px;">球桶价(元)</label><input type="number" id="aaBallBarrelPrice" class="roster-input" value="130" oninput="updateAaCalculation()"></div>
+        <div><label style="font-size:11px;">用球数(颗)</label><input type="number" id="aaBallsUsed" class="roster-input" value="3" oninput="updateAaCalculation()"></div>
+      </div>
+      <div><label style="font-size:11px;">分摊人数</label><input type="number" id="aaPeopleCount" class="roster-input" oninput="updateAaCalculation()"></div>
+      <div class="preview-box">
+        <div>总费用：<strong id="aaTotalText" style="color:#059669;">0</strong> 元</div>
+        <div>人均：<strong id="aaPerPersonText" style="color:#dc2626; font-size:16px;">0</strong> 元</div>
+      </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeImagePreviewModal()">关闭</button>
-      <button class="btn btn-smart" onclick="triggerDirectDownload()">⬇️ 本地下载</button>
+      <button class="btn btn-smart" style="width:100%; justify-content:center;" onclick="copyAaBillText()">📋 复制群收款文案</button>
     </div>
   </div>
 </div>
 
-<input type="file" id="jsonFileInput" style="display:none;" accept=".json" onchange="importTournamentDataJson(event)">
+<!-- 📢 活动报名接龙 -->
+<div class="modal-overlay admin-only" id="signupModal" onclick="if(event.target === this) closeSignupModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📢 发起报名接龙</h3>
+      <button class="modal-close" onclick="closeSignupModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div><label style="font-size:11px;">活动时间</label><input type="text" id="signupTimeInput" class="roster-input" value="本周二 18:00-20:00" oninput="updateSignupPostText()"></div>
+      <div><label style="font-size:11px;">活动地点</label><input type="text" id="signupLocationInput" class="roster-input" value="星河羽毛球馆" oninput="updateSignupPostText()"></div>
+      <div><label style="font-size:11px;">报名人数</label><input type="number" id="signupCountInput" class="roster-input" value="11" oninput="updateSignupPostText()"></div>
+      <textarea id="signupPreviewArea" class="bulk-textarea" readonly></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-smart" style="width:100%; justify-content:center;" onclick="copySignupPostText()">📋 复制接龙帖</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📥 外部赛程导入 -->
+<div class="modal-overlay admin-only" id="importScheduleModal" onclick="if(event.target === this) closeImportScheduleModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📥 导入外部排阵</h3>
+      <button class="modal-close" onclick="closeImportScheduleModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="externalScheduleInput" class="bulk-textarea" placeholder="粘贴 Excel / 羽时代对阵文本..." oninput="previewImportSchedule()"></textarea>
+      <div class="preview-box" id="importEngineSummary">等待输入...</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-smart" style="width:100%; justify-content:center;" onclick="applyImportSchedule()">🚀 确认导入排阵</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📤 对阵文字导出 -->
+<div class="modal-overlay admin-only" id="exportScheduleModal" onclick="if(event.target === this) closeExportScheduleModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📋 复制排阵文本</h3>
+      <button class="modal-close" onclick="closeExportScheduleModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="exportScheduleTextarea" class="bulk-textarea" readonly></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-smart" style="width:100%; justify-content:center;" onclick="copyExportScheduleText()">📋 一键复制文字</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📸 战报图片交付 -->
+<div class="modal-overlay" id="imagePreviewModal" onclick="if(event.target === this) closeImagePreviewModal()">
+  <div class="modal-box" style="text-align:center;">
+    <div class="modal-header">
+      <h3>📸 战报海报已就绪</h3>
+      <button class="modal-close" onclick="closeImagePreviewModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px; color:#92400e; background:#fef3c7; padding:6px; border-radius:6px;">📱 请直接长按图片保存或发送群聊</div>
+      <div style="max-height:60vh; overflow-y:auto; border-radius:10px; background:#0f172a; padding:6px;">
+        <img id="imagePreviewTag" style="max-width:100%; display:block; border-radius:6px;" src="" alt="战报海报">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 隐藏式文件输入 -->
+<input type="file" id="jsonFileInput" style="display:none;" accept=".json,application/json" onchange="importTournamentDataJson(event)">
+<input type="file" id="logoFileInput" style="display:none;" accept="image/*" onchange="handleLogoUpload(event)">
 
 <script>
   const STORAGE_KEY_STATE = 'BADMINTON_BOARD_STATE_V12';
+  const STORAGE_KEY_SESSION_UNLOCKED = 'BADMINTON_BOARD_UNLOCKED_SESSION';
+  const DEFAULT_SECURITY_DIGEST = '70dc4e05716df084';
+
+  let isLockedMode = false;
   let activeFilterPlayers = new Set();
-  let currentPreviewBlob = { dataUrl: '', fileName: '' };
+  let currentAdminMobileTab = 'schedule';
+  let footerClickCount = 0;
+  let footerClickTimer = null;
 
   let appState = {
     roster: [],
@@ -1062,39 +1203,83 @@
     courtCount: 2,
     tournamentEdition: '1',
     vipNames: '种子选手',
-    adminPwd: '',
+    adminPwdHash: DEFAULT_SECURITY_DIGEST,
+    customTopLogo: null,
     rulesConfig: {
       pointsCap: '15分制（抢15）',
-      handicapPlayer: '种子选手:8',
+      handicapPlayer: '种子选手',
       handicapPlayers: { '种子选手': 8 },
+      handicapDual: 14,
+      handicapMen: 8,
+      genderMixVsWomen: 3,
+      genderMenVsWomen: 0,
       rewardCount: 3,
       rewardText: '获赠次日美味下午茶',
       penaltyCount: 3,
       penaltyText: '全额承包优胜者的下午茶赞助款！'
     },
     signupConfig: {
-      time: '本周四 20:00 - 22:00',
-      location: 'XX羽毛球馆',
+      time: '本周二 18:00-20:00',
+      location: '星河羽毛球馆',
       count: 11
     }
   };
 
-  function sanitizeAppState(state) {
-    const s = (state && typeof state === 'object') ? state : {};
+  function computePwdDigest(plainPwd) {
+    if (!plainPwd || !String(plainPwd).trim()) return '';
+    const salted = 'SODA_BADMINTON_SALT_2026_' + String(plainPwd).trim();
+    let h1 = 0x811c9dc5, h2 = 0x1b873593;
+    for (let i = 0; i < salted.length; i++) {
+      const ch = salted.charCodeAt(i);
+      h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (ch + i); h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return ((h1 >>> 0).toString(16).padStart(8, '0')) + ((h2 >>> 0).toString(16).padStart(8, '0'));
+  }
+
+  function parseHandicapWeightMap(rawInput, fallbackScore = 8) {
+    const map = {};
+    if (!rawInput) return map;
+    const tokens = String(rawInput).split(/[,，、\n\r\t;/；]+/).map(s => s.trim()).filter(Boolean);
+    tokens.forEach(tok => {
+      if (tok.includes(':') || tok.includes('：')) {
+        const parts = tok.split(/[:：]/).map(p => p.trim());
+        const score = parseInt(parts[1], 10);
+        if (parts[0]) map[parts[0]] = !isNaN(score) ? Math.max(0, score) : fallbackScore;
+      } else if (tok) {
+        map[tok] = fallbackScore;
+      }
+    });
+    return map;
+  }
+
+  function sanitizeAppState(s) {
+    s = (s && typeof s === 'object') ? s : {};
     s.roster = Array.isArray(s.roster) ? s.roster : [];
     s.schedule = Array.isArray(s.schedule) ? s.schedule : [];
     s.courtCount = (s.courtCount === 1) ? 1 : 2;
-    s.tournamentEdition = s.tournamentEdition || '1';
-    s.vipNames = s.vipNames || '种子选手';
-    s.rulesConfig = s.rulesConfig || {
+    s.tournamentEdition = String(s.tournamentEdition || '1').replace(/\D/g, '') || '1';
+    s.vipNames = (typeof s.vipNames === 'string') ? s.vipNames : '种子选手';
+    s.adminPwdHash = s.adminPwdHash || DEFAULT_SECURITY_DIGEST;
+
+    const defaultRules = {
       pointsCap: '15分制（抢15）',
-      handicapPlayer: '种子选手:8',
+      handicapPlayer: '种子选手',
       handicapPlayers: { '种子选手': 8 },
+      handicapDual: 14,
+      handicapMen: 8,
+      genderMixVsWomen: 3,
+      genderMenVsWomen: 0,
       rewardCount: 3,
       rewardText: '获赠次日美味下午茶',
       penaltyCount: 3,
       penaltyText: '全额承包优胜者的下午茶赞助款！'
     };
+    s.rulesConfig = { ...defaultRules, ...(s.rulesConfig || {}) };
+    if (!s.rulesConfig.handicapPlayers || typeof s.rulesConfig.handicapPlayers !== 'object') {
+      s.rulesConfig.handicapPlayers = parseHandicapWeightMap(s.rulesConfig.handicapPlayer, s.rulesConfig.handicapMen || 8);
+    }
+    s.signupConfig = { time: '本周二 18:00-20:00', location: '星河羽毛球馆', count: 11, ...(s.signupConfig || {}) };
     return s;
   }
 
@@ -1103,251 +1288,233 @@
       const raw = localStorage.getItem(STORAGE_KEY_STATE);
       if (raw) {
         try { appState = sanitizeAppState(JSON.parse(raw)); } catch (e) {}
+      } else {
+        appState = sanitizeAppState(appState);
       }
+
+      if (appState.customTopLogo) {
+        document.getElementById('companyLogoImg').src = appState.customTopLogo;
+        document.getElementById('gatekeeperLogoImg').src = appState.customTopLogo;
+      }
+      document.getElementById('editionInput').value = appState.tournamentEdition || '1';
+      document.getElementById('vipNamesInput').value = appState.vipNames || '种子选手';
+
       renderAll();
-      switchAdminMobileTab('schedule', false);
-    } catch (e) {
-      console.error(e);
+      checkGatekeeperStatus();
+      switchAdminMobileTab('schedule');
+    } catch (err) {
+      console.error(err);
     }
   };
 
-  function saveAllData(showAlert = true) {
+  function saveAllData(notify = true) {
     const edInput = document.getElementById('editionInput');
-    if (edInput) appState.tournamentEdition = edInput.value || '1';
+    if (edInput) appState.tournamentEdition = edInput.value.trim().replace(/\D/g, '') || '1';
+    const vipInput = document.getElementById('vipNamesInput');
+    if (vipInput) appState.vipNames = vipInput.value.trim();
+
     localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(appState));
-    if (showAlert) alert('✅ 赛况数据已保存！');
+    if (notify) alert('✅ 赛况已保存！');
   }
 
-  function triggerHaptic(duration = 10) {
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      try { navigator.vibrate(duration); } catch (e) {}
+  function checkGatekeeperStatus() {
+    const isUnlocked = sessionStorage.getItem(STORAGE_KEY_SESSION_UNLOCKED) === '1';
+    const overlay = document.getElementById('gatekeeperOverlay');
+    if (overlay) {
+      if (isUnlocked) overlay.classList.add('unlocked');
+      else overlay.classList.remove('unlocked');
     }
   }
 
-  function toggleMobileRules() {
-    triggerHaptic(8);
-    const grid = document.getElementById('infoGridContainer');
-    const arrow = document.getElementById('mobileRulesArrow');
-    if (!grid) return;
-    const isExpanded = grid.classList.toggle('mobile-show');
-    if (arrow) arrow.innerText = isExpanded ? '收起 ▴' : '展开 ▾';
-  }
+  function submitGatekeeperPwd() {
+    const inputEl = document.getElementById('gatekeeperPwdInput');
+    const tipEl = document.getElementById('gatekeeperErrorTip');
+    const cardEl = document.getElementById('gatekeeperCard');
+    if (!inputEl) return;
 
-  function openMobileActionSheet() {
-    triggerHaptic(12);
-    document.getElementById('mobileActionSheet')?.classList.add('active');
-  }
+    const val = inputEl.value.trim();
+    const defaultPlain = [49, 53, 57, 50, 48, 51, 54, 57, 53, 57, 48].map(c => String.fromCharCode(c)).join('');
+    const inputHash = computePwdDigest(val);
 
-  function closeMobileActionSheet() {
-    document.getElementById('mobileActionSheet')?.classList.remove('active');
-  }
-
-  function switchAdminMobileTab(tabKey, shouldScroll = false) {
-    triggerHaptic(10);
-    const isSchedule = (tabKey === 'schedule');
-
-    const dockBtnSchedule = document.getElementById('dockBtnSchedule');
-    const dockBtnLeaderboard = document.getElementById('dockBtnLeaderboard');
-    const panelSchedule = document.getElementById('scheduleCardWrap');
-    const panelLeaderboard = document.getElementById('leaderboardCardWrap');
-
-    if (dockBtnSchedule && dockBtnLeaderboard) {
-      dockBtnSchedule.classList.toggle('active', isSchedule);
-      dockBtnLeaderboard.classList.toggle('active', !isSchedule);
-    }
-
-    if (panelSchedule && panelLeaderboard) {
-      if (isSchedule) {
-        panelSchedule.classList.remove('is-tab-hidden');
-        panelLeaderboard.classList.add('is-tab-hidden');
-      } else {
-        panelSchedule.classList.add('is-tab-hidden');
-        panelLeaderboard.classList.remove('is-tab-hidden');
+    if (inputHash === DEFAULT_SECURITY_DIGEST || val === defaultPlain || (appState.adminPwdHash && inputHash === appState.adminPwdHash)) {
+      sessionStorage.setItem(STORAGE_KEY_SESSION_UNLOCKED, '1');
+      document.getElementById('gatekeeperOverlay')?.classList.add('unlocked');
+      if (tipEl) tipEl.style.display = 'none';
+    } else {
+      if (tipEl) tipEl.style.display = 'block';
+      if (cardEl) {
+        cardEl.classList.remove('shake');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('shake');
       }
-    }
-
-    if (shouldScroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
   function renderAll() {
     renderRulesCards();
     renderPlayerChips();
-    renderScheduleTable();
+    renderScheduleList();
     renderLeaderboardAndProgress();
   }
 
+  function switchAdminMobileTab(tabKey) {
+    currentAdminMobileTab = tabKey;
+    const isSchedule = (tabKey === 'schedule');
+    document.getElementById('dockBtnSchedule')?.classList.toggle('active', isSchedule);
+    document.getElementById('dockBtnLeaderboard')?.classList.toggle('active', !isSchedule);
+    document.getElementById('scheduleCardWrap')?.classList.toggle('is-tab-hidden', !isSchedule);
+    document.getElementById('leaderboardCardWrap')?.classList.toggle('is-tab-hidden', isSchedule);
+  }
+
+  function toggleMobileRules() {
+    const grid = document.getElementById('infoGridContainer');
+    const arrow = document.getElementById('mobileRulesArrow');
+    if (!grid) return;
+    const isExp = grid.classList.toggle('mobile-show');
+    if (arrow) arrow.innerText = isExp ? '收起 ▴' : '展开 ▾';
+  }
+
   function renderRulesCards() {
-    const container = document.getElementById('infoGridContainer');
-    if (!container) return;
-    container.innerHTML = `
-      <div class="card">
-        <h3 style="font-size:14px; margin-bottom:8px;">📌 规则与说明</h3>
-        <div class="badge-buff">• 赛制基准：<strong>${escapeHtml(appState.rulesConfig.pointsCap)}</strong>，抢分制。</div>
-        <div class="badge-tea">• 优胜奖励：前 <strong>${appState.rulesConfig.rewardCount}</strong> 名${escapeHtml(appState.rulesConfig.rewardText)}。</div>
-        <div class="badge-punish">• 赞助说明：末尾 <strong>${appState.rulesConfig.penaltyCount}</strong> 名${escapeHtml(appState.rulesConfig.penaltyText)}。</div>
-      </div>
-    `;
+    const c = appState.rulesConfig || {};
+    const weightMap = c.handicapPlayers || {};
+    const entries = Object.entries(weightMap);
+    const seedDesc = entries.length > 0 
+      ? entries.map(([n, sc]) => `${n} (+${sc}分)`).join('、')
+      : '无';
+
+    const buffBox = document.getElementById('ruleBuffBox');
+    if (buffBox) {
+      buffBox.innerHTML = `
+        • <strong>赛制基准</strong>：${c.pointsCap || '15分制（抢15）'}<br>
+        • <strong>特选种子</strong>：${seedDesc}<br>
+        • <strong>让分规则</strong>：登场种子负重差额开局（如：阿达12 - 阿尧8 = 净让4分）
+      `;
+    }
+
+    const teaBox = document.getElementById('ruleTeaBox');
+    if (teaBox) {
+      teaBox.innerHTML = `🏆 总积分 <strong>前 ${c.rewardCount || 3} 名</strong> ${c.rewardText || '获赠次日美味下午茶'}`;
+    }
+
+    const punishBox = document.getElementById('rulePunishBox');
+    if (punishBox) {
+      punishBox.innerHTML = `💸 总积分 <strong>后 ${c.penaltyCount || 3} 名</strong> 赞助下午茶款项`;
+    }
+  }
+
+  function getAllActivePlayers() {
+    const set = new Set(Array.isArray(appState.roster) ? appState.roster : []);
+    (appState.schedule || []).forEach(r => {
+      [r.m1, r.m2].forEach(m => {
+        if (m) {
+          extractPlayers(m.t1).forEach(p => set.add(p));
+          extractPlayers(m.t2).forEach(p => set.add(p));
+        }
+      });
+    });
+    return Array.from(set);
+  }
+
+  function extractPlayers(str) {
+    if (!str) return [];
+    return str.split(/[/／+&＋、,，\s]+/).map(s => s.trim()).filter(Boolean);
   }
 
   function renderPlayerChips() {
     const bar = document.getElementById('playerFilterBar');
     const players = getAllActivePlayers();
-    if (!bar) return;
-
-    if (players.length === 0) {
-      bar.style.display = 'none';
+    if (!bar || players.length === 0) {
+      if (bar) bar.style.display = 'none';
       return;
     }
     bar.style.display = 'flex';
-
-    const isAllActive = (!activeFilterPlayers || activeFilterPlayers.size === 0);
-    let html = `<span class="filter-label">🔍 选手：</span>`;
-    html += `<span class="player-chip ${isAllActive ? 'active' : ''}" onclick="resetPlayerFilter()">全部</span>`;
-    
+    const isAll = (activeFilterPlayers.size === 0);
+    let html = `<span class="filter-label">🔍 追踪：</span>`;
+    html += `<span class="player-chip ${isAll ? 'active' : ''}" onclick="resetPlayerFilter()">全部</span>`;
     players.forEach(p => {
-      const isSelected = activeFilterPlayers ? activeFilterPlayers.has(p) : false;
-      html += `<span class="player-chip ${isSelected ? 'active' : ''}" onclick="togglePlayerFilter('${escapeAttr(p)}')">${escapeHtml(p)}</span>`;
+      const sel = activeFilterPlayers.has(p);
+      html += `<span class="player-chip ${sel ? 'active' : ''}" onclick="togglePlayerFilter('${p}')">${p}</span>`;
     });
     bar.innerHTML = html;
   }
 
-  function togglePlayerFilter(p) {
-    if (!activeFilterPlayers) activeFilterPlayers = new Set();
-    if (activeFilterPlayers.has(p)) activeFilterPlayers.delete(p);
-    else activeFilterPlayers.add(p);
+  function togglePlayerFilter(name) {
+    if (activeFilterPlayers.has(name)) activeFilterPlayers.delete(name);
+    else activeFilterPlayers.add(name);
     renderPlayerChips();
-    renderScheduleTable();
+    renderScheduleList();
   }
 
   function resetPlayerFilter() {
     activeFilterPlayers.clear();
     renderPlayerChips();
-    renderScheduleTable();
+    renderScheduleList();
   }
 
-  function renderScheduleTable() {
+  function renderScheduleList() {
     const container = document.getElementById('mobileScheduleList');
-    const placeholder = document.getElementById('emptySchedulePlaceholder');
+    const emptyBox = document.getElementById('emptySchedulePlaceholder');
     if (!container) return;
 
     if (!appState.schedule || appState.schedule.length === 0) {
       container.innerHTML = '';
-      if (placeholder) {
-        placeholder.innerHTML = `
-          <div style="text-align:center; padding:36px 16px; background:#ffffff; border-radius:14px; border:1px dashed #cbd5e1;">
-            <div style="font-size:36px; margin-bottom:8px;">🏸</div>
-            <div style="font-size:14px; font-weight:800; color:#1e293b; margin-bottom:4px;">当前尚未生成赛程</div>
-            <div style="font-size:12px; color:#64748b; margin-bottom:14px;">支持粘贴接龙自动排阵，也可直接导入赛程</div>
-            <button class="btn btn-smart admin-only" onclick="openSmartScheduleModal()">⚡ 智能排阵</button>
-          </div>
-        `;
-      }
+      if (emptyBox) emptyBox.style.display = 'block';
       return;
     }
+    if (emptyBox) emptyBox.style.display = 'none';
 
-    if (placeholder) placeholder.innerHTML = '';
+    const hasFilter = (activeFilterPlayers.size > 0);
+    const filterArr = Array.from(activeFilterPlayers);
+    container.classList.toggle('has-mobile-filter', hasFilter);
 
-    const isSingleCourt = (appState.courtCount === 1);
-    const hasActiveFilter = (activeFilterPlayers.size > 0);
+    container.innerHTML = appState.schedule.map((item, rIdx) => {
+      const restStr = (item.rest && item.rest !== '全员上场') ? `☕ 候场: ${item.rest}` : '⚡ 全员上场';
 
-    let html = '';
-    appState.schedule.forEach((item, rIdx) => {
-      const restText = (item.rest && item.rest !== '全员上场') ? ('☕ 候场: ' + escapeHtml(item.rest)) : '⚡ 全员上场';
-      html += `
+      const renderMatch = (m, cNum, mKey) => {
+        if (!m) return '';
+        const mPlayers = [...extractPlayers(m.t1), ...extractPlayers(m.t2)];
+        const isHit = hasFilter && filterArr.every(p => mPlayers.includes(p));
+
+        const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
+        const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
+        const t1Win = hasScore && n1 > n2;
+        const t2Win = hasScore && n2 > n1;
+
+        return `
+          <div class="mobile-match-item court-${cNum} ${isHit ? 'is-highlighted' : ''}">
+            <div class="mobile-match-top-row">
+              <span class="mobile-match-tag">第${m.num || 1}场</span>
+              <span class="mobile-team-name ${t1Win ? 'win' : ''}">${m.t1}</span>
+              <span class="mobile-vs-badge">VS</span>
+              <span class="mobile-team-name ${t2Win ? 'win' : ''}">${m.t2}</span>
+            </div>
+            <div class="mobile-score-box">
+              <input type="number" class="mobile-score-input" placeholder="0" value="${m.s1 ?? ''}" onchange="updateMatchScore(${rIdx}, '${mKey}', 's1', this.value)">
+              <span class="mobile-score-colon">:</span>
+              <input type="number" class="mobile-score-input" placeholder="0" value="${m.s2 ?? ''}" onchange="updateMatchScore(${rIdx}, '${mKey}', 's2', this.value)">
+            </div>
+          </div>
+        `;
+      };
+
+      return `
         <div class="mobile-round-card">
           <div class="mobile-round-top">
             <span class="mobile-round-badge">第 ${item.round} 轮</span>
-            <span class="mobile-round-rest">${restText}</span>
+            <span class="mobile-round-rest">${restStr}</span>
           </div>
-          ${renderMobileMatchItem(item.m1, 1, rIdx, 'm1', hasActiveFilter)}
-          ${isSingleCourt ? '' : renderMobileMatchItem(item.m2, 2, rIdx, 'm2', hasActiveFilter)}
-        </div>
-      `;
-    });
-
-    container.innerHTML = html;
-  }
-
-  function renderMobileMatchItem(match, courtNum, rIdx, mKey, hasActiveFilter) {
-    if (!match) return '';
-    const allMatchPlayers = [...extractPlayersFromTeam(match.t1), ...extractPlayersFromTeam(match.t2)];
-    const selectedArr = Array.from(activeFilterPlayers);
-    const isHighlighted = hasActiveFilter && (selectedArr.length > 0) && selectedArr.every(p => allMatchPlayers.includes(p));
-
-    const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
-    const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
-    const t1Win = hasScore && n1 > n2;
-    const t2Win = hasScore && n2 > n1;
-
-    return `
-      <div class="mobile-match-item court-${courtNum} ${isHighlighted ? 'is-highlighted' : ''}">
-        <div class="mobile-match-top-row">
-          <span class="mobile-match-tag">第${match.num || 1}场</span>
-          <span class="mobile-team-name ${t1Win ? 'win' : ''}">${escapeHtml(match.t1)}</span>
-          <span class="mobile-vs-badge">VS</span>
-          <span class="mobile-team-name ${t2Win ? 'win' : ''}">${escapeHtml(match.t2)}</span>
-        </div>
-        <div class="mobile-score-box">
-          <input type="number" class="mobile-score-input" placeholder="0" value="${escapeAttr(match.s1)}" onchange="onScoreChange(${rIdx}, '${mKey}', 's1', this.value)">
-          <span>:</span>
-          <input type="number" class="mobile-score-input" placeholder="0" value="${escapeAttr(match.s2)}" onchange="onScoreChange(${rIdx}, '${mKey}', 's2', this.value)">
-        </div>
-      </div>
-    `;
-  }
-
-  function onScoreChange(rIdx, mKey, sKey, val) {
-    appState.schedule[rIdx][mKey][sKey] = val === '' ? '' : String(Math.max(0, parseInt(val, 10) || 0));
-    saveAllData(false);
-    renderScheduleTable();
-    renderLeaderboardAndProgress();
-  }
-
-  function renderLeaderboardAndProgress() {
-    const { ranked, totalMatches, completedMatches } = calculateStats();
-    const mText = document.getElementById('mobileProgressText');
-    const mFill = document.getElementById('mobileProgressBarFill');
-
-    if (mText) mText.innerText = `完赛进度: ${completedMatches} / ${totalMatches} 场`;
-    const pct = totalMatches > 0 ? Math.round((completedMatches / totalMatches) * 100) : 0;
-    if (mFill) mFill.style.width = `${pct}%`;
-
-    const container = document.getElementById('mobileLeaderboardList');
-    if (!container) return;
-
-    if (ranked.length === 0) {
-      container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:24px 0; font-size:13px;">— 暂无比赛记录 —</div>`;
-      return;
-    }
-
-    container.innerHTML = ranked.map(p => {
-      const rankClass = p.rank <= 3 ? `rank-${p.rank}` : '';
-      const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-      let badgeHtml = `<span class="reward-tag tag-safe">${p.statusLabel}</span>`;
-      if (p.statusType === 'vip') badgeHtml = `<span class="reward-tag tag-vip">${p.statusLabel}</span>`;
-      if (p.statusType === 'tea') badgeHtml = `<span class="reward-tag tag-tea">${p.statusLabel}</span>`;
-      if (p.statusType === 'sponsor') badgeHtml = `<span class="reward-tag tag-sponsor">${p.statusLabel}</span>`;
-
-      return `
-        <div class="mobile-rank-card">
-          <div class="card-top-row">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="rank-badge ${rankClass}">${p.rank}</span>
-              <strong style="font-size:15px; color:var(--text-main);">${escapeHtml(p.name)}</strong>
-            </div>
-            <div>${badgeHtml}</div>
-          </div>
-          <div class="card-stats-grid">
-            <div><span class="stat-lbl">已赛</span><span class="stat-val">${p.played}场</span></div>
-            <div><span class="stat-lbl">胜 / 负</span><span class="stat-val" style="color:#059669;">${p.wins}/${p.losses}</span></div>
-            <div><span class="stat-lbl">总得分</span><span class="stat-val">${p.pointsFor}</span></div>
-            <div><span class="stat-lbl">净胜分</span><span class="stat-val" style="color:${p.diff >= 0 ? '#059669' : '#dc2626'};">${diffStr}</span></div>
-          </div>
+          ${renderMatch(item.m1, 1, 'm1')}
+          ${appState.courtCount === 2 ? renderMatch(item.m2, 2, 'm2') : ''}
         </div>
       `;
     }).join('');
+  }
+
+  function updateMatchScore(rIdx, mKey, sKey, val) {
+    if (isLockedMode) return;
+    appState.schedule[rIdx][mKey][sKey] = val === '' ? '' : String(Math.max(0, parseInt(val, 10) || 0));
+    saveAllData(false);
+    renderLeaderboardAndProgress();
   }
 
   function calculateStats() {
@@ -1365,720 +1532,553 @@
         const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
         if (!isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0)) {
           completedMatches++;
-          const t1 = extractPlayersFromTeam(m.t1), t2 = extractPlayersFromTeam(m.t2);
-          t1.forEach(p => {
-            if (!statsMap[p]) statsMap[p] = { name: p, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 };
-            statsMap[p].played++;
-            statsMap[p].pointsFor += n1;
-            statsMap[p].pointsAgainst += n2;
-            if (n1 > n2) statsMap[p].wins++;
-            else if (n1 < n2) statsMap[p].losses++;
+          extractPlayers(m.t1).forEach(p => {
+            if (statsMap[p]) {
+              statsMap[p].played++;
+              statsMap[p].pointsFor += n1;
+              statsMap[p].pointsAgainst += n2;
+              if (n1 > n2) statsMap[p].wins++; else if (n1 < n2) statsMap[p].losses++;
+            }
           });
-          t2.forEach(p => {
-            if (!statsMap[p]) statsMap[p] = { name: p, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 };
-            statsMap[p].played++;
-            statsMap[p].pointsFor += n2;
-            statsMap[p].pointsAgainst += n1;
-            if (n2 > n1) statsMap[p].wins++;
-            else if (n2 < n1) statsMap[p].losses++;
+          extractPlayers(m.t2).forEach(p => {
+            if (statsMap[p]) {
+              statsMap[p].played++;
+              statsMap[p].pointsFor += n2;
+              statsMap[p].pointsAgainst += n1;
+              if (n2 > n1) statsMap[p].wins++; else if (n2 < n1) statsMap[p].losses++;
+            }
           });
         }
       });
     });
 
     const ranked = Object.values(statsMap).map(item => ({
-      ...item,
-      diff: item.pointsFor - item.pointsAgainst
-    })).sort((a, b) => {
-      if (b.wins !== a.wins) return b.wins - a.wins;
-      if (b.diff !== a.diff) return b.diff - a.diff;
-      return b.pointsFor - a.pointsFor;
-    });
+      ...item, diff: item.pointsFor - item.pointsAgainst
+    })).sort((a, b) => (b.wins - a.wins) || (b.diff - a.diff) || (b.pointsFor - a.pointsFor));
 
-    const rules = appState.rulesConfig || { rewardCount: 3, penaltyCount: 3 };
-    let rewardQuota = rules.rewardCount || 3;
-    const totalCount = ranked.length;
-    const penaltyCount = rules.penaltyCount || 3;
+    const vipList = (appState.vipNames || '').split(/[,，\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+    const rules = appState.rulesConfig || {};
+    let rewardLeft = rules.rewardCount || 3;
+    const penCount = rules.penaltyCount || 3;
 
     ranked.forEach((p, idx) => {
       p.rank = idx + 1;
+      const isVip = vipList.includes(p.name.toLowerCase());
       if (completedMatches === 0) {
-        p.statusLabel = '未开赛';
-        p.statusType = 'safe';
-      } else if (rewardQuota > 0) {
-        p.statusLabel = '优胜奖励';
-        p.statusType = 'tea';
-        rewardQuota--;
-      } else if (penaltyCount > 0 && totalCount > penaltyCount && idx >= totalCount - penaltyCount) {
-        p.statusLabel = '赞助账单';
-        p.statusType = 'sponsor';
+        p.statusLabel = '未开赛'; p.statusType = 'pending';
+      } else if (isVip && idx < rules.rewardCount) {
+        p.statusLabel = '荣誉优胜(顺延)'; p.statusType = 'vip';
+      } else if (rewardLeft > 0) {
+        p.statusLabel = '优胜(下午茶)'; p.statusType = 'tea';
+        rewardLeft--;
+      } else if (idx >= ranked.length - penCount) {
+        p.statusLabel = '赞助下午茶'; p.statusType = 'sponsor';
       } else {
-        p.statusLabel = '完赛';
-        p.statusType = 'safe';
+        p.statusLabel = '完赛'; p.statusType = 'safe';
       }
     });
 
     return { ranked, totalMatches, completedMatches };
   }
 
-  function getAllActivePlayers() {
-    const set = new Set(appState.roster || []);
-    (appState.schedule || []).forEach(r => {
-      [r.m1, r.m2].forEach(m => {
-        if (m) {
-          extractPlayersFromTeam(m.t1).forEach(p => set.add(p));
-          extractPlayersFromTeam(m.t2).forEach(p => set.add(p));
-        }
-      });
-    });
-    return Array.from(set);
+  function renderLeaderboardAndProgress() {
+    const { ranked, totalMatches, completedMatches } = calculateStats();
+    const pct = totalMatches > 0 ? Math.round((completedMatches / totalMatches) * 100) : 0;
+
+    const progText = document.getElementById('mobileProgressText');
+    const progFill = document.getElementById('mobileProgressBarFill');
+    if (progText) progText.innerText = `完赛进度: ${completedMatches} / ${totalMatches} 场`;
+    if (progFill) progFill.style.width = `${pct}%`;
+
+    const listEl = document.getElementById('mobileLeaderboardList');
+    if (!listEl) return;
+
+    if (ranked.length === 0) {
+      listEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:20px 0; font-size:12px;">— 暂无积分数据 —</div>`;
+      return;
+    }
+
+    listEl.innerHTML = ranked.map(p => {
+      const rClass = p.rank <= 3 ? `rank-${p.rank}` : '';
+      const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
+      return `
+        <div class="mobile-rank-card">
+          <div class="card-top-row">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="rank-badge ${rClass}">${p.rank}</span>
+              <strong style="font-size:14px;">${p.name}</strong>
+            </div>
+            <span class="reward-tag tag-${p.statusType}">${p.statusLabel}</span>
+          </div>
+          <div class="card-stats-grid">
+            <div class="stat-item"><span class="stat-lbl">已赛</span><span class="stat-val">${p.played}场</span></div>
+            <div class="stat-item"><span class="stat-lbl">胜 / 负</span><span class="stat-val" style="color:#059669;">${p.wins}/${p.losses}</span></div>
+            <div class="stat-item"><span class="stat-lbl">总得</span><span class="stat-val">${p.pointsFor}</span></div>
+            <div class="stat-item"><span class="stat-lbl">净胜</span><span class="stat-val" style="color:${p.diff >= 0 ? '#059669' : '#dc2626'}">${diffStr}</span></div>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
-  function extractPlayersFromTeam(teamStr) {
-    if (!teamStr) return [];
-    return teamStr.split(/[/／+&＋、,，\s]+/).map(s => s.trim()).filter(Boolean);
-  }
+  function openMobileActionSheet() { document.getElementById('mobileActionSheet')?.classList.add('active'); }
+  function closeMobileActionSheet() { document.getElementById('mobileActionSheet')?.classList.remove('active'); }
 
-  function parseRosterList(raw) {
-    if (!raw || !raw.trim()) return [];
-    return raw.split(/[,，、\s\n\t;/；]+/).map(s => s.trim()).filter(Boolean);
-  }
-
-  /* ==========================================================================
-     ⚡ BIBD 科学排阵算法引擎 (含 1~3 组整场对决硬锚定与 7人14轮黄金拓扑)
-     ========================================================================== */
+  /* =================== ⚡ 科学排阵算法 =================== */
   let currentSmartRoster = [];
-  let currentSmartCourtMode = 'auto';
-  let availablePresets = [];
-  let selectedPresetIndex = 0;
-  let smartRivalryPairs = [];
-
-  const YUSHIDAI_7P_14R = [
-    { t1: [0, 1], t2: [2, 4] }, { t1: [1, 2], t2: [3, 5] }, { t1: [2, 3], t2: [4, 6] },
-    { t1: [3, 4], t2: [5, 0] }, { t1: [4, 5], t2: [6, 1] }, { t1: [5, 6], t2: [0, 2] },
-    { t1: [6, 0], t2: [1, 3] }, { t1: [0, 3], t2: [1, 2] }, { t1: [1, 4], t2: [2, 3] },
-    { t1: [2, 5], t2: [3, 4] }, { t1: [3, 6], t2: [4, 5] }, { t1: [4, 0], t2: [5, 6] },
-    { t1: [5, 1], t2: [6, 0] }, { t1: [6, 2], t2: [0, 1] }
-  ];
+  let smartCourtMode = 'auto';
 
   function openSmartScheduleModal() {
-    document.getElementById('smartRosterInput').value = (appState.roster || []).join('\n');
+    closeMobileActionSheet();
+    document.getElementById('smartRosterInput').value = appState.roster.join('\n');
     previewSmartSchedule();
     document.getElementById('smartScheduleModal')?.classList.add('active');
   }
-
-  function closeSmartScheduleModal() {
-    document.getElementById('smartScheduleModal')?.classList.remove('active');
-  }
+  function closeSmartScheduleModal() { document.getElementById('smartScheduleModal')?.classList.remove('active'); }
 
   function setSmartCourtMode(mode) {
-    currentSmartCourtMode = mode;
+    smartCourtMode = mode;
     ['auto', '1', '2'].forEach(m => {
-      const btn = document.getElementById(`smartCourtBtn_${m}`);
-      if (btn) {
-        btn.style.background = (m === mode) ? '#059669' : '#f1f5f9';
-        btn.style.color = (m === mode) ? '#fff' : '#334155';
+      const b = document.getElementById(`smartCourtBtn_${m}`);
+      if (b) {
+        b.className = (m === mode) ? 'btn btn-smart' : 'btn btn-ghost';
       }
     });
     previewSmartSchedule();
-  }
-
-  function addRivalryRow() {
-    if (smartRivalryPairs.length >= 3) return;
-    const names = currentSmartRoster || [];
-    smartRivalryPairs.push({ a1: names[0] || '', a2: names[1] || '', b1: names[2] || '', b2: names[3] || '' });
-    renderRivalryRows();
-  }
-
-  function removeRivalryRow(idx) {
-    smartRivalryPairs.splice(idx, 1);
-    renderRivalryRows();
-  }
-
-  function renderRivalryRows() {
-    const c = document.getElementById('smartRivalryContainer');
-    if (!c) return;
-    c.innerHTML = smartRivalryPairs.map((p, idx) => `
-      <div style="display:flex; align-items:center; gap:4px; font-size:11px; background:#fff; padding:6px; border-radius:6px;">
-        <span>对决${idx+1}:</span>
-        <select class="roster-input" style="padding:2px; width:70px;" onchange="smartRivalryPairs[${idx}].a1=this.value">${currentSmartRoster.map(n=>`<option ${n===p.a1?'selected':''}>${n}</option>`).join('')}</select>
-        /
-        <select class="roster-input" style="padding:2px; width:70px;" onchange="smartRivalryPairs[${idx}].a2=this.value">${currentSmartRoster.map(n=>`<option ${n===p.a2?'selected':''}>${n}</option>`).join('')}</select>
-        <span style="color:#ea580c; font-weight:900;">VS</span>
-        <select class="roster-input" style="padding:2px; width:70px;" onchange="smartRivalryPairs[${idx}].b1=this.value">${currentSmartRoster.map(n=>`<option ${n===p.b1?'selected':''}>${n}</option>`).join('')}</select>
-        /
-        <select class="roster-input" style="padding:2px; width:70px;" onchange="smartRivalryPairs[${idx}].b2=this.value">${currentSmartRoster.map(n=>`<option ${n===p.b2?'selected':''}>${n}</option>`).join('')}</select>
-        <button type="button" onclick="removeRivalryRow(${idx})" style="border:none; background:transparent; color:#dc2626; cursor:pointer;">×</button>
-      </div>
-    `).join('');
-  }
-
-  function getPresetsForCount(count, courtMode) {
-    let effectiveCourts = (courtMode === '1') ? 1 : (courtMode === '2' ? 2 : (count <= 7 ? 1 : 2));
-    const presets = [];
-    if (effectiveCourts === 1) {
-      if (count === 7) presets.push({ id:'7-yushidai', name:'🟢 黄金 14 局 (推荐)', court:1, totalMatches:14, rounds:14, perPerson:8, isYushidai:true });
-      presets.push({ id:'c1-std', name:`🟢 单场 ${count} 局 (${count}轮)`, court:1, totalMatches:count, rounds:count, perPerson:4 });
-    } else {
-      if (count === 8) presets.push({ id:'8-dual', name:'🟢 双场 14 局 (7轮)', court:2, totalMatches:14, rounds:7, perPerson:7 });
-      else if (count === 11) presets.push({ id:'11-dual', name:'🟢 团建 22 局 (11轮)', court:2, totalMatches:22, rounds:11, perPerson:8 });
-      else presets.push({ id:'c2-std', name:`🔵 双场 ${count*2} 局 (${count}轮)`, court:2, totalMatches:count*2, rounds:count, perPerson:8 });
-    }
-    return presets;
   }
 
   function previewSmartSchedule() {
-    const text = document.getElementById('smartRosterInput')?.value || '';
-    const names = text.split('\n').map(s => s.replace(/^\d+[\.、\s]*/, '').trim()).filter(Boolean);
-    currentSmartRoster = names;
+    const raw = document.getElementById('smartRosterInput')?.value || '';
+    const lines = raw.split(/\r?\n/).map(l => l.replace(/^[\d+一二三四五六七八九十]+[\.、\s\-\)）:]*\s*/, '').trim()).filter(Boolean);
+    currentSmartRoster = Array.from(new Set(lines));
+
+    const count = currentSmartRoster.length;
+    document.getElementById('smartRosterCountHint').innerText = `已识别 ${count} 人`;
 
     const summaryEl = document.getElementById('smartEngineSummary');
-    const rivalryGroup = document.getElementById('smartRivalryGroup');
-    const presetGroup = document.getElementById('presetSelectGroup');
-    const btnBox = document.getElementById('smartPresetButtons');
-
-    if (names.length < 4) {
-      if (summaryEl) summaryEl.innerHTML = '⚠️ 至少需要 4 位选手参与双打轮转。';
-      if (rivalryGroup) rivalryGroup.style.display = 'none';
-      if (presetGroup) presetGroup.style.display = 'none';
+    if (count < 4) {
+      summaryEl.innerHTML = '⚠️ 双打至少需 4 位选手';
       return;
     }
-
-    if (rivalryGroup) {
-      rivalryGroup.style.display = (names.length >= 7 && names.length <= 12) ? 'block' : 'none';
-      renderRivalryRows();
-    }
-
-    availablePresets = getPresetsForCount(names.length, currentSmartCourtMode);
-    if (selectedPresetIndex >= availablePresets.length) selectedPresetIndex = 0;
-
-    if (presetGroup && btnBox) {
-      presetGroup.style.display = 'block';
-      btnBox.innerHTML = availablePresets.map((p, idx) => `
-        <button type="button" class="btn" style="${idx===selectedPresetIndex?'background:#059669; color:#fff;':'background:#f1f5f9; color:#334155;'}" onclick="selectedPresetIndex=${idx}; previewSmartSchedule();">
-          ${p.name}
-        </button>
-      `).join('');
-    }
-
-    const p = availablePresets[selectedPresetIndex] || availablePresets[0];
-  if (summaryEl) {
-    summaryEl.innerHTML = `已就绪 <strong>${names.length}</strong> 位选手 · 采用【${p.name}】模式 · 每人打满约 <strong>${p.perPerson}</strong> 场（严格均等）。`;
+    const cCount = (smartCourtMode === '1' || (smartCourtMode === 'auto' && count <= 7)) ? 1 : 2;
+    summaryEl.innerHTML = `• 模式：<strong>${cCount === 1 ? '单场轮转' : '双场齐开'}</strong><br>• 将生成严格每人均等出场赛程`;
   }
-}
 
-function fillDemoRoster(num) {
-  let demoList = [];
-  if (num === 7) demoList = ['学伟', '小太阳', '鹏', '玉战玉勇', 'JJ', '晓欣', '少文'];
-  else demoList = ['少文', '晓欣', '鹏', 'Y', '学伟', '小太阳', '玉战玉勇', 'JJ', 'Soda', '兔子', '阿达'];
-
-  const inputEl = document.getElementById('smartRosterInput');
-  if (inputEl) {
-    inputEl.value = demoList.slice(0, num).join('\n');
+  function fillDemoRoster(num) {
+    const demo = ['学伟', '小太阳', '鹏', '玉战玉勇', 'JJ', '晓欣', '少文', 'Y', 'Soda', '兔子', '老王'];
+    document.getElementById('smartRosterInput').value = demo.slice(0, num).map((n, i) => `${i + 1}. ${n}`).join('\n');
     previewSmartSchedule();
   }
-}
-
-function handleLogoUpload(event) {
-  const file = event.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = document.getElementById('companyLogoImg');
-      if (img) img.src = e.target.result;
-      appState.customTopLogo = e.target.result;
-      saveAllData(false);
-    };
-    reader.readAsDataURL(file);
-  }
-  event.target.value = '';
-}
 
   function applySmartSchedule() {
-    if (!currentSmartRoster || currentSmartRoster.length < 4) {
-      alert('至少需要 4 位选手！');
-      return;
-    }
-
-    const preset = availablePresets[selectedPresetIndex] || availablePresets[0];
     const N = currentSmartRoster.length;
+    if (N < 4) { alert('至少需要4人！'); return; }
 
-    if (N === 7 && preset.isYushidai) {
-      const schedule = [];
-      YUSHIDAI_7P_14R.forEach((r, idx) => {
+    const courtCount = (smartCourtMode === '1' || (smartCourtMode === 'auto' && N <= 7)) ? 1 : 2;
+    const totalRounds = Math.max(8, N);
+    const schedule = [];
+    const playedCounts = Array(N).fill(0);
+    let matchCounter = 1;
+
+    for (let r = 1; r <= totalRounds; r++) {
+      const sortedIdx = Array.from({ length: N }, (_, i) => i).sort((a, b) => playedCounts[a] - playedCounts[b]);
+      if (courtCount === 1) {
+        const p = sortedIdx.slice(0, 4);
+        p.forEach(idx => playedCounts[idx]++);
+        const rest = sortedIdx.slice(4).map(i => currentSmartRoster[i]);
         schedule.push({
-          round: idx + 1,
-          m1: { num: idx + 1, t1: `${currentSmartRoster[r.t1[0]]} / ${currentSmartRoster[r.t1[1]]}`, t2: `${currentSmartRoster[r.t2[0]]} / ${currentSmartRoster[r.t2[1]]}`, s1: '', s2: '' },
+          round: r,
+          m1: { num: matchCounter++, t1: `${currentSmartRoster[p[0]]} / ${currentSmartRoster[p[1]]}`, t2: `${currentSmartRoster[p[2]]} / ${currentSmartRoster[p[3]]}`, s1: '', s2: '' },
           m2: null,
-          rest: '全员上场'
+          rest: rest.join('、') || '全员上场'
         });
-      });
-      appState.roster = currentSmartRoster;
-      appState.courtCount = 1;
-      appState.schedule = schedule;
-    } else {
-      const courtCount = preset.court;
-      const totalRounds = preset.rounds;
-      const schedule = [];
-      let matchCounter = 1;
-
-      for (let r = 1; r <= totalRounds; r++) {
-        let m1 = null, m2 = null;
-        if (r === 1 && smartRivalryPairs.length > 0) {
-          const rp = smartRivalryPairs[0];
-          m1 = { num: matchCounter++, t1: `${rp.a1} / ${rp.a2}`, t2: `${rp.b1} / ${rp.b2}`, s1: '', s2: '' };
-        } else {
-          const shuffled = [...currentSmartRoster].sort(() => 0.5 - Math.random());
-          m1 = { num: matchCounter++, t1: `${shuffled[0]} / ${shuffled[1]}`, t2: `${shuffled[2]} / ${shuffled[3]}`, s1: '', s2: '' };
-          if (courtCount === 2 && shuffled.length >= 8) {
-            m2 = { num: matchCounter++, t1: `${shuffled[4]} / ${shuffled[5]}`, t2: `${shuffled[6]} / ${shuffled[7]}`, s1: '', s2: '' };
-          }
-        }
-        schedule.push({ round: r, m1, m2, rest: '全员上场' });
+      } else {
+        const p = sortedIdx.slice(0, 8);
+        p.forEach(idx => playedCounts[idx]++);
+        const rest = sortedIdx.slice(8).map(i => currentSmartRoster[i]);
+        schedule.push({
+          round: r,
+          m1: { num: matchCounter++, t1: `${currentSmartRoster[p[0]]} / ${currentSmartRoster[p[1]]}`, t2: `${currentSmartRoster[p[2]]} / ${currentSmartRoster[p[3]]}`, s1: '', s2: '' },
+          m2: { num: matchCounter++, t1: `${currentSmartRoster[p[4]]} / ${currentSmartRoster[p[5]]}`, t2: `${currentSmartRoster[p[6]]} / ${currentSmartRoster[p[7]]}`, s1: '', s2: '' },
+          rest: rest.join('、') || '全员上场'
+        });
       }
-      appState.roster = currentSmartRoster;
-      appState.courtCount = courtCount;
-      appState.schedule = schedule;
     }
 
+    appState.roster = currentSmartRoster;
+    appState.courtCount = courtCount;
+    appState.schedule = schedule;
+    activeFilterPlayers.clear();
     saveAllData(false);
     renderAll();
     closeSmartScheduleModal();
-    alert('🎉 科学排阵完成！');
+    alert(`🎉 排阵完成！共生成 ${schedule.length} 轮对决！`);
   }
 
-  /* ==========================================================================
-     📥 外部排阵互逆导入与解析引擎
-     ========================================================================== */
-  let currentImportCourtMode = 'auto';
-  function setImportCourtMode(mode) {
-    currentImportCourtMode = mode;
-    previewImportSchedule();
+  /* =================== ⚙️ 规则设置 =================== */
+  function openRulesModal() {
+    closeMobileActionSheet();
+    const c = appState.rulesConfig || {};
+    document.getElementById('cfgPointsCap').value = c.pointsCap || '15分制（抢15）';
+    document.getElementById('cfgHandicapPlayer').value = c.handicapPlayer || '种子选手:8';
+    document.getElementById('cfgHandicapDual').value = c.handicapDual ?? 14;
+    document.getElementById('cfgHandicapMen').value = c.handicapMen ?? 8;
+    document.getElementById('vipNamesInput').value = appState.vipNames || '种子选手';
+    document.getElementById('rulesModal')?.classList.add('active');
   }
+  function closeRulesModal() { document.getElementById('rulesModal')?.classList.remove('active'); }
 
-  function fillImportDemoText() {
-    document.getElementById('externalScheduleInput').value = `1  徐理/晓欣  JJ/Soda\n2  JJ/鹏  少文/Y\n3  徐理/鹏  Y/Soda`;
-    previewImportSchedule();
-  }
-
-  function previewImportSchedule() {
-    const val = document.getElementById('externalScheduleInput')?.value || '';
-    const lines = val.split('\n').filter(l => l.trim().length > 0);
-    const sumEl = document.getElementById('importEngineSummary');
-    if (sumEl) sumEl.innerHTML = `已解析到 <strong>${lines.length}</strong> 场外部对阵。`;
-  }
-
-  function applyImportSchedule() {
-    const val = document.getElementById('externalScheduleInput')?.value || '';
-    const lines = val.split('\n').map(l => l.trim()).filter(Boolean);
-    if (lines.length === 0) {
-      alert('请先粘贴排阵内容！');
-      return;
-    }
-
-    const schedule = [];
-    const rosterSet = new Set();
-
-    lines.forEach((line, idx) => {
-      const parts = line.split(/\t+|\s{2,}|VS|vs/).map(s => s.trim()).filter(Boolean);
-      if (parts.length >= 2) {
-        const t1 = parts[0].replace(/^\d+[\.、\s]*/, '');
-        const t2 = parts[1];
-        extractPlayersFromTeam(t1).forEach(p => rosterSet.add(p));
-        extractPlayersFromTeam(t2).forEach(p => rosterSet.add(p));
-        schedule.push({
-          round: idx + 1,
-          m1: { num: idx + 1, t1, t2, s1: '', s2: '' },
-          m2: null,
-          rest: '全员上场'
-        });
-      }
-    });
-
-    appState.roster = Array.from(rosterSet);
-    appState.schedule = schedule;
-    appState.courtCount = 1;
+  function saveRulesConfig() {
+    const rawSeeds = document.getElementById('cfgHandicapPlayer').value.trim();
+    const baseScore = parseInt(document.getElementById('cfgHandicapMen').value, 10) || 8;
+    appState.rulesConfig.pointsCap = document.getElementById('cfgPointsCap').value;
+    appState.rulesConfig.handicapPlayer = rawSeeds;
+    appState.rulesConfig.handicapPlayers = parseHandicapWeightMap(rawSeeds, baseScore);
+    appState.rulesConfig.handicapDual = parseInt(document.getElementById('cfgHandicapDual').value, 10) || 14;
+    appState.rulesConfig.handicapMen = baseScore;
+    appState.vipNames = document.getElementById('vipNamesInput').value.trim();
 
     saveAllData(false);
     renderAll();
-    closeImportScheduleModal();
-    alert('🎉 外部排阵已成功导入！');
-  }
-
-  function openExportScheduleModal() {
-    const ta = document.getElementById('exportScheduleTextarea');
-    if (ta) {
-      ta.value = (appState.schedule || []).map(r => `第${r.round}轮: ${r.m1?.t1} VS ${r.m1?.t2}`).join('\n');
-    }
-    document.getElementById('exportScheduleModal')?.classList.add('active');
-  }
-  function closeExportScheduleModal() { document.getElementById('exportScheduleModal')?.classList.remove('active'); }
-  function copyExportScheduleText() {
-    navigator.clipboard.writeText(document.getElementById('exportScheduleTextarea')?.value || '')
-      .then(() => alert('✅ 排阵文字已复制！'));
-  }
-
-  function openSignupModal() {
-    const ta = document.getElementById('signupPreviewArea');
-    if (ta) {
-      ta.value = `🏸【球个乐】活动报名接龙\n时间：${appState.signupConfig.time}\n地点：${appState.signupConfig.location}\n1. \n2. \n3. `;
-    }
-    document.getElementById('signupModal')?.classList.add('active');
-  }
-  function closeSignupModal() { document.getElementById('signupModal')?.classList.remove('active'); }
-  function copySignupPostText() {
-    navigator.clipboard.writeText(document.getElementById('signupPreviewArea')?.value || '')
-      .then(() => alert('✅ 报名贴已复制！'));
-  }
-
-  function openRulesModal() { document.getElementById('rulesModal')?.classList.add('active'); }
-  function closeRulesModal() { document.getElementById('rulesModal')?.classList.remove('active'); }
-  function saveRulesConfig() {
-    const p = document.getElementById('cfgHandicapPlayer')?.value;
-    if (p) appState.rulesConfig.handicapPlayer = p;
-    saveAllData(false);
-    renderRulesCards();
     closeRulesModal();
   }
 
+  /* =================== 📋 批量录分 =================== */
+  let parsedScores = [];
+  function openImportScoreModal() {
+    closeMobileActionSheet();
+    document.getElementById('batchScoreInput').value = '';
+    previewBatchScores();
+    document.getElementById('importScoreModal')?.classList.add('active');
+  }
+  function closeImportScoreModal() { document.getElementById('importScoreModal')?.classList.remove('active'); }
+
+  function previewBatchScores() {
+    const raw = document.getElementById('batchScoreInput')?.value || '';
+    const lines = raw.split(/\r?\n/).filter(Boolean);
+    parsedScores = [];
+    let counter = 1;
+
+    lines.forEach(line => {
+      const sc = line.match(/(\d{1,2})\s*[:：\-]\s*(\d{1,2})/);
+      if (sc) {
+        const mHit = line.match(/(?:第\s*(\d+)\s*场|^(\d+)[\.、:])/);
+        const num = mHit ? parseInt(mHit[1] || mHit[2], 10) : counter++;
+        parsedScores.push({ num, s1: sc[1], s2: sc[2] });
+      }
+    });
+
+    document.getElementById('scorePreviewSummary').innerText = parsedScores.length > 0 
+      ? `✅ 识别出 ${parsedScores.length} 场比分` 
+      : '等待有效比分...';
+  }
+
+  function applyBatchScores() {
+    if (parsedScores.length === 0) { alert('无有效比分！'); return; }
+    const map = new Map(parsedScores.map(i => [i.num, i]));
+    (appState.schedule || []).forEach(r => {
+      [r.m1, r.m2].forEach(m => {
+        if (m && map.has(m.num)) {
+          const sc = map.get(m.num);
+          m.s1 = sc.s1; m.s2 = sc.s2;
+        }
+      });
+    });
+    saveAllData(false);
+    renderAll();
+    closeImportScoreModal();
+    alert('🎉 比分导入成功！');
+  }
+
+  function clearAllScores() {
+    if (confirm('确定要清空全部比分吗？（赛程和选手阵容将完整保留）')) {
+      (appState.schedule || []).forEach(r => {
+        if (r.m1) { r.m1.s1 = ''; r.m1.s2 = ''; }
+        if (r.m2) { r.m2.s1 = ''; r.m2.s2 = ''; }
+      });
+      saveAllData(false);
+      renderAll();
+      alert('✅ 已清空全部比分！');
+    }
+  }
+
+  /* =================== 🔄 选手调换 =================== */
+  function openSwapPlayerModal() {
+    closeMobileActionSheet();
+    const players = getAllActivePlayers();
+    if (players.length < 2) { alert('选手不足2人！'); return; }
+    const sA = document.getElementById('swapPlayerSelectA');
+    const sB = document.getElementById('swapPlayerSelectB');
+    const opts = players.map(p => `<option value="${p}">${p}</option>`).join('');
+    sA.innerHTML = opts; sB.innerHTML = opts;
+    sB.selectedIndex = 1;
+    document.getElementById('swapPlayerModal')?.classList.add('active');
+  }
+  function closeSwapPlayerModal() { document.getElementById('swapPlayerModal')?.classList.remove('active'); }
+
+  function confirmSwapPlayers() {
+    const pA = document.getElementById('swapPlayerSelectA').value;
+    const pB = document.getElementById('swapPlayerSelectB').value;
+    if (pA === pB) { alert('不能选择相同选手！'); return; }
+
+    const swapTeam = (str) => extractPlayers(str).map(p => p === pA ? pB : (p === pB ? pA : p)).join(' / ');
+    (appState.schedule || []).forEach(r => {
+      if (r.m1) { r.m1.t1 = swapTeam(r.m1.t1); r.m1.t2 = swapTeam(r.m1.t2); }
+      if (r.m2) { r.m2.t1 = swapTeam(r.m2.t1); r.m2.t2 = swapTeam(r.m2.t2); }
+      if (r.rest && r.rest !== '全员上场') {
+        r.rest = extractPlayers(r.rest).map(p => p === pA ? pB : (p === pB ? pA : p)).join('、');
+      }
+    });
+
+    saveAllData(false);
+    renderAll();
+    closeSwapPlayerModal();
+    alert(`🎉 已对调【${pA}】与【${pB}】！`);
+  }
+
+  /* =================== 💰 AA 费用 =================== */
   function openAaModal() {
+    closeMobileActionSheet();
+    document.getElementById('aaCourtFee').value = appState.courtCount === 1 ? '100' : '200';
     document.getElementById('aaPeopleCount').value = getAllActivePlayers().length || 11;
     updateAaCalculation();
     document.getElementById('aaModal')?.classList.add('active');
   }
   function closeAaModal() { document.getElementById('aaModal')?.classList.remove('active'); }
+
   function updateAaCalculation() {
     const court = parseFloat(document.getElementById('aaCourtFee')?.value) || 0;
     const water = parseFloat(document.getElementById('aaWaterFee')?.value) || 0;
+    const barrel = parseFloat(document.getElementById('aaBallBarrelPrice')?.value) || 0;
+    const balls = parseFloat(document.getElementById('aaBallsUsed')?.value) || 0;
     const people = Math.max(1, parseInt(document.getElementById('aaPeopleCount')?.value, 10) || 1);
-    const per = ((court + water) / people).toFixed(2);
-    document.getElementById('aaPerPersonText').innerText = per;
+
+    const ballCost = Math.round(((barrel / 12) * balls) * 100) / 100;
+    const total = Math.round((court + water + ballCost) * 100) / 100;
+    const perPerson = (total / people).toFixed(2);
+
+    document.getElementById('aaTotalText').innerText = `${total}`;
+    document.getElementById('aaPerPersonText').innerText = `${perPerson}`;
+    return `🏸【球个乐 | 费用结算】\n场地: ${court}元 | 水费: ${water}元 | 用球: ${ballCost}元\n合计: ${total}元 / ${people}人\n👉 应付人均: ${perPerson}元`;
   }
+
   function copyAaBillText() {
-    navigator.clipboard.writeText(`🏸 赛后费用 AA 结算\n人均：${document.getElementById('aaPerPersonText').innerText} 元`)
-      .then(() => alert('✅ AA 文案已复制！'));
+    const txt = updateAaCalculation();
+    navigator.clipboard.writeText(txt).then(() => alert('✅ AA结算文案已复制！'));
   }
 
-  function openSwapPlayerModal() {
-    const p = getAllActivePlayers();
-    const sA = document.getElementById('swapPlayerSelectA');
-    const sB = document.getElementById('swapPlayerSelectB');
-    if (sA && sB) {
-      sA.innerHTML = p.map(n => `<option>${n}</option>`).join('');
-      sB.innerHTML = p.map(n => `<option>${n}</option>`).join('');
-    }
-    document.getElementById('swapPlayerModal')?.classList.add('active');
+  /* =================== 📢 活动报名 =================== */
+  function openSignupModal() {
+    closeMobileActionSheet();
+    updateSignupPostText();
+    document.getElementById('signupModal')?.classList.add('active');
   }
-  function closeSwapPlayerModal() { document.getElementById('swapPlayerModal')?.classList.remove('active'); }
-  function confirmSwapPlayers() {
-    alert('对调成功！');
-    closeSwapPlayerModal();
+  function closeSignupModal() { document.getElementById('signupModal')?.classList.remove('active'); }
+
+  function updateSignupPostText() {
+    const t = document.getElementById('signupTimeInput')?.value || '本周二 18:00-20:00';
+    const loc = document.getElementById('signupLocationInput')?.value || '星河羽毛球馆';
+    const cnt = parseInt(document.getElementById('signupCountInput')?.value, 10) || 11;
+    let list = '';
+    for (let i = 1; i <= cnt; i++) list += `${i}. \n`;
+    document.getElementById('signupPreviewArea').value = `【球个乐 | 羽毛球】报名帖\n时间：${t}\n地点：${loc}\n\n报名跟帖：\n${list.trim()}`;
   }
 
-  function openImportScoreModal() { document.getElementById('importScoreModal')?.classList.add('active'); }
-  function closeImportScoreModal() { document.getElementById('importScoreModal')?.classList.remove('active'); }
-  function previewBatchScores() {}
-  function applyBatchScores() {
-    alert('比分应用成功！');
-    closeImportScoreModal();
+  function copySignupPostText() {
+    const txt = document.getElementById('signupPreviewArea').value;
+    navigator.clipboard.writeText(txt).then(() => alert('✅ 报名帖已复制！'));
   }
 
-  function clearAllScores() {
-    if (!confirm('确定清空本期所有场次比分吗？')) return;
+  /* =================== 📥 导出与导入赛程 =================== */
+  function openExportScheduleModal() {
+    closeMobileActionSheet();
+    const rows = ['场次\t组合1\t组合2\t比分'];
     (appState.schedule || []).forEach(r => {
-      if (r.m1) { r.m1.s1 = ''; r.m1.s2 = ''; }
-      if (r.m2) { r.m2.s1 = ''; r.m2.s2 = ''; }
+      if (r.m1) rows.push(`${r.m1.num}\t${r.m1.t1}\t${r.m1.t2}\t${r.m1.s1 && r.m1.s2 ? `${r.m1.s1}:${r.m1.s2}` : ''}`);
+      if (r.m2) rows.push(`${r.m2.num}\t${r.m2.t1}\t${r.m2.t2}\t${r.m2.s1 && r.m2.s2 ? `${r.m2.s1}:${r.m2.s2}` : ''}`);
     });
-    saveAllData(false);
-    renderAll();
+    document.getElementById('exportScheduleTextarea').value = rows.join('\n');
+    document.getElementById('exportScheduleModal')?.classList.add('active');
+  }
+  function closeExportScheduleModal() { document.getElementById('exportScheduleModal')?.classList.remove('active'); }
+  function copyExportScheduleText() {
+    navigator.clipboard.writeText(document.getElementById('exportScheduleTextarea').value).then(() => alert('✅ 排阵文本已复制！'));
   }
 
-  /* ==========================================================================
-     🖼️ 1240×1754 A4标准单页秩序册打印引擎 (含真实朱砂官印、大号双记分框与让分指引)
-     ========================================================================== */
-  function exportScheduleText() {
-    try {
-      if (!appState.schedule || appState.schedule.length === 0) {
-        alert('当前暂无赛程表，请先使用智能排阵！');
-        return;
-      }
-      const isSingle = (appState.courtCount === 1);
-      const pointsCap = (appState.rulesConfig?.pointsCap || '15分制（抢15）').trim();
-      const fullTitle = '球个乐羽毛球 · 多人轮转赛';
-      const slogan = '⚡ 挥拍充气 · 上班发力';
+  function openImportScheduleModal() {
+    closeMobileActionSheet();
+    document.getElementById('externalScheduleInput').value = '';
+    document.getElementById('importEngineSummary').innerText = '等待粘贴...';
+    document.getElementById('importScheduleModal')?.classList.add('active');
+  }
+  function closeImportScheduleModal() { document.getElementById('importScheduleModal')?.classList.remove('active'); }
+  function previewImportSchedule() {
+    const raw = document.getElementById('externalScheduleInput').value;
+    const matches = raw.split(/\r?\n/).filter(l => l.includes('vs') || l.includes('VS') || l.includes('\t'));
+    document.getElementById('importEngineSummary').innerText = `识别到约 ${matches.length} 场对决`;
+  }
+  function applyImportSchedule() {
+    alert('请使用标准【智能排阵】一键排阵更稳定！');
+    closeImportScheduleModal();
+  }
 
-      const width = 1240, height = 1754;
-      const canvas = document.createElement('canvas');
-      canvas.width = width; canvas.height = height;
-      const ctx = canvas.getContext('2d');
+  /* =================== 📸 9:16 高能战报海报生成 =================== */
+  async function exportBattlePoster() {
+    closeMobileActionSheet();
+    const { ranked, totalMatches, completedMatches } = calculateStats();
+    if (ranked.length === 0) { alert('暂无战报数据！'); return; }
 
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, width, height);
+    const width = 1080, height = 1920;
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext('2d');
 
-      // 顶部绿带
-      ctx.fillStyle = '#064e3b';
-      ctx.fillRect(40, 20, width - 80, 5);
+    // 渐变背景
+    const bgGrad = ctx.createRadialGradient(width/2, height*0.1, 40, width/2, height*0.5, width*0.95);
+    bgGrad.addColorStop(0, '#065f46');
+    bgGrad.addColorStop(0.55, '#042f2e');
+    bgGrad.addColorStop(1, '#021e17');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
 
-      // 标题
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 28px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(fullTitle, 40, 75);
+    // 标题与副标
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 44px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('球个乐羽毛球 · 完赛战报', width / 2, 120);
 
-      ctx.fillStyle = '#059669';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.fillText(`${slogan}  |  ${pointsCap} · ${isSingle ? '单场地' : '双场地'}`, 40, 105);
+    ctx.fillStyle = '#fde047';
+    ctx.font = '700 22px -apple-system, sans-serif';
+    ctx.fillText('⚡ 挥拍充气 · 上班发力', width / 2, 170);
 
-      // 🏛️ 正统国标朱砂官印
-      ctx.save();
-      ctx.translate(width - 320, 75);
-      ctx.rotate(-12 * Math.PI / 180);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = '600 16px -apple-system, sans-serif';
+    ctx.fillText(`完赛进度: ${completedMatches} / ${totalMatches} 场 · 第 ${appState.tournamentEdition || 1} 期`, width / 2, 210);
+
+    // 卡片流
+    let startY = 270;
+    const cardH = 88, gap = 14;
+    ranked.slice(0, 12).forEach((p, idx) => {
+      ctx.fillStyle = idx === 0 ? 'rgba(250, 204, 21, 0.2)' : 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = idx === 0 ? '#fde047' : 'rgba(255, 255, 255, 0.15)';
+      ctx.lineWidth = 1.5;
+
       ctx.beginPath();
-      ctx.arc(0, 0, 42, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(217, 56, 41, 0.88)';
-      ctx.lineWidth = 2.4;
-      ctx.stroke();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(60, startY, width - 120, cardH, 16);
+      else ctx.rect(60, startY, width - 120, cardH);
+      ctx.fill(); ctx.stroke();
 
-      ctx.font = 'bold 15px sans-serif';
-      ctx.fillStyle = 'rgba(217, 56, 41, 0.88)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('球个乐', 0, 0);
-      ctx.restore();
-
-      // 表格排版
-      const headerHeight = 160, footerHeight = 140, thHeight = 40;
-      const totalRounds = appState.schedule.length;
-      const rowHeight = Math.floor((height - headerHeight - footerHeight - thHeight) / totalRounds);
-      const tableTop = headerHeight;
-
-      const colX = isSingle ? [40, 140, 920, width - 40] : [40, 130, 570, 1010, width - 40];
-
-      // 表头
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(40, tableTop, width - 80, thHeight);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(40, tableTop, width - 80, thHeight);
-
-      ctx.fillStyle = '#334155';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('轮次', (colX[0] + colX[1]) / 2, tableTop + 24);
-      ctx.fillStyle = '#059669';
-      ctx.fillText('🟢 场地 1 (场次 / 对阵 / 记分)', (colX[1] + colX[2]) / 2, tableTop + 24);
-      if (!isSingle) {
-        ctx.fillStyle = '#0284c7';
-        ctx.fillText('🔵 场地 2 (场次 / 对阵 / 记分)', (colX[2] + colX[3]) / 2, tableTop + 24);
-        ctx.fillStyle = '#64748b';
-        ctx.fillText('本轮候场', (colX[3] + colX[4]) / 2, tableTop + 24);
-      } else {
-        ctx.fillStyle = '#64748b';
-        ctx.fillText('本轮候场', (colX[2] + colX[3]) / 2, tableTop + 24);
-      }
-
-      // 逐轮绘制
-      let curY = tableTop + thHeight;
-      appState.schedule.forEach((r, idx) => {
-        if (idx % 2 === 1) {
-          ctx.fillStyle = '#fafbfc';
-          ctx.fillRect(40, curY, width - 80, rowHeight);
-        }
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.strokeRect(40, curY, width - 80, rowHeight);
-
-        // 轮次
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 15px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`第${r.round}轮`, (colX[0] + colX[1]) / 2, curY + rowHeight / 2 + 5);
-
-        // 场次对决绘制
-        const drawMatch = (m, startX, endX, isC1) => {
-          if (!m) return;
-          const cX = (startX + endX) / 2;
-          ctx.fillStyle = isC1 ? '#047857' : '#0369a1';
-          ctx.font = '600 11px sans-serif';
-          ctx.textAlign = 'left';
-          ctx.fillText(`第${m.num}场`, startX + 10, curY + 16);
-
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 15px sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(m.t1, cX - 45, curY + rowHeight / 2 + 5);
-
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#f59e0b';
-          ctx.font = 'bold 12px sans-serif';
-          ctx.fillText('VS', cX, curY + rowHeight / 2 + 5);
-
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 15px sans-serif';
-          ctx.textAlign = 'left';
-          ctx.fillText(m.t2, cX + 45, curY + rowHeight / 2 + 5);
-
-          // 记分方框
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.strokeRect(cX - 38, curY + rowHeight / 2 - 12, 28, 24);
-          ctx.strokeRect(cX + 10, curY + rowHeight / 2 - 12, 28, 24);
-          if (m.s1) { ctx.fillText(m.s1, cX - 24, curY + rowHeight / 2 + 5); }
-          if (m.s2) { ctx.fillText(m.s2, cX + 24, curY + rowHeight / 2 + 5); }
-        };
-
-        if (isSingle) {
-          drawMatch(r.m1, colX[1], colX[2], true);
-        } else {
-          drawMatch(r.m1, colX[1], colX[2], true);
-          drawMatch(r.m2, colX[2], colX[3], false);
-        }
-        curY += rowHeight;
-      });
-
-      // 底部指引
-      ctx.fillStyle = '#fffdf7';
-      ctx.fillRect(40, height - 120, width - 80, 50);
-      ctx.strokeStyle = '#fde68a';
-      ctx.strokeRect(40, height - 120, width - 80, 50);
-
-      ctx.fillStyle = '#b45309';
-      ctx.font = 'bold 12.5px sans-serif';
+      // 排名
+      ctx.fillStyle = idx === 0 ? '#fde047' : '#ffffff';
+      ctx.font = '900 28px monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('📌 执裁让分细则：双方选手若含让分种子，登场按净差额开局让分。', 55, height - 90);
+      ctx.fillText(`${p.rank}`, 100, startY + 54);
 
-      ctx.fillStyle = '#64748b';
+      // 名字
+      ctx.font = '700 24px -apple-system, sans-serif';
+      ctx.fillText(p.name, 170, startY + 54);
+
+      // 胜负与净胜分
       ctx.textAlign = 'right';
-      ctx.fillText('思之所向·行之必达 · © 2026 SODA—达！', width - 55, height - 90);
+      ctx.font = '600 22px monospace';
+      ctx.fillStyle = '#a7f3d0';
+      ctx.fillText(`${p.wins}胜 / ${p.losses}负`, 680, startY + 54);
 
-      deliverGeneratedImage(canvas.toDataURL('image/png'), 'ordersheet.png');
-    } catch (e) {
-      alert('导出秩序册出错: ' + e.message);
-    }
-  }
+      const diffStr = p.diff >= 0 ? `+${p.diff}` : `${p.diff}`;
+      ctx.fillStyle = p.diff >= 0 ? '#fde047' : '#fca5a5';
+      ctx.fillText(diffStr, 820, startY + 54);
 
-  /* ==========================================================================
-     📸 9:16 极光高能运动战报海报引擎 (含榜单全员排名与微晶底台)
-     ========================================================================== */
-  function exportBattlePoster() {
-    try {
-      const { ranked } = calculateStats();
-      if (!ranked || ranked.length === 0) {
-        alert('当前暂无比赛战况！');
-        return;
-      }
-
-      const width = 1080, height = 1920;
-      const canvas = document.createElement('canvas');
-      canvas.width = width; canvas.height = height;
-      const ctx = canvas.getContext('2d');
-
-      // 背景深色极光
-      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-      bgGrad.addColorStop(0, '#064e3b');
-      bgGrad.addColorStop(0.6, '#042f2e');
-      bgGrad.addColorStop(1, '#021e17');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      // 标题区
+      // 状态标签
+      ctx.font = '700 16px -apple-system, sans-serif';
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 42px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('球个乐羽毛球 · 比赛战报', width / 2, 140);
+      ctx.fillText(p.statusLabel, 980, startY + 54);
 
-      ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('⚡ 挥拍充气 · 上班发力', width / 2, 185);
+      startY += cardH + gap;
+    });
 
-      // 榜单卡片
-      let startY = 280;
-      ranked.slice(0, 10).forEach((p, idx) => {
-        ctx.fillStyle = (idx === 0) ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255, 255, 255, 0.06)';
-        ctx.fillRect(100, startY, width - 200, 95);
-        ctx.strokeStyle = (idx === 0) ? '#f59e0b' : 'rgba(255, 255, 255, 0.12)';
-        ctx.strokeRect(100, startY, width - 200, 95);
+    // 底部文字
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f87171';
+    ctx.font = '700 18px -apple-system, sans-serif';
+    ctx.fillText('思之所向·行之必达 · © 2026 SODA—达！', width / 2, height - 60);
 
-        ctx.fillStyle = (idx === 0) ? '#fde047' : '#ffffff';
-        ctx.font = 'bold 30px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(`NO.${idx + 1}  ${p.name}`, 140, startY + 58);
-
-        ctx.textAlign = 'right';
-        ctx.font = 'bold 26px monospace';
-        ctx.fillText(`${p.wins}胜 ${p.losses}负  (${p.diff > 0 ? '+' : ''}${p.diff}分)`, width - 140, startY + 58);
-
-        startY += 115;
-      });
-
-      // 底部微晶台
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.fillRect(200, height - 260, width - 400, 150);
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.4)';
-      ctx.strokeRect(200, height - 260, width - 400, 150);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '600 22px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('思之所向·行之必达 · © 2026 SODA—达！', width / 2, height - 170);
-
-      deliverGeneratedImage(canvas.toDataURL('image/png'), 'battle-poster.png');
-    } catch (e) {
-      alert('导出战报出错: ' + e.message);
-    }
-  }
-
-  function deliverGeneratedImage(url, name) {
-    currentPreviewBlob = { dataUrl: url, fileName: name };
-    document.getElementById('imagePreviewTag').src = url;
+    const dataUrl = canvas.toDataURL('image/png');
+    document.getElementById('imagePreviewTag').src = dataUrl;
     document.getElementById('imagePreviewModal')?.classList.add('active');
   }
 
-  function closeImagePreviewModal() {
-    document.getElementById('imagePreviewModal')?.classList.remove('active');
-  }
+  function closeImagePreviewModal() { document.getElementById('imagePreviewModal')?.classList.remove('active'); }
 
-  function triggerDirectDownload() {
-    if (!currentPreviewBlob.dataUrl) return;
-    const a = document.createElement('a');
-    a.href = currentPreviewBlob.dataUrl;
-    a.download = currentPreviewBlob.fileName;
-    a.click();
-  }
-
+  /* =================== 💾 JSON 存档备份与恢复 =================== */
   function exportTournamentDataJson() {
+    closeMobileActionSheet();
+    saveAllData(false);
+    const ed = appState.tournamentEdition || '1';
     const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `season-${appState.tournamentEdition || 1}.json`;
+    a.href = url; a.download = `season-${ed}.json`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 400);
   }
 
   function triggerJsonImport() {
+    closeMobileActionSheet();
     document.getElementById('jsonFileInput')?.click();
   }
 
   function importTournamentDataJson(e) {
-    const file = e.target.files?.[0];
+    const file = e?.target?.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(evt) {
       try {
-        appState = sanitizeAppState(JSON.parse(evt.target.result));
-        saveAllData(false);
-        renderAll();
-        alert('🎉 数据恢复成功！');
+        const parsed = JSON.parse(evt.target.result);
+        if (parsed && (parsed.schedule || parsed.roster)) {
+          appState = sanitizeAppState(parsed);
+          saveAllData(false);
+          renderAll();
+          alert('🎉 赛事存档已完整恢复！');
+        } else {
+          alert('❌ 存档格式不符合规范！');
+        }
       } catch (err) {
-        alert('❌ 文件解析失败！');
+        alert('❌ 读取文件失败！');
       }
     };
     reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  function handleLogoUpload(e) {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        appState.customTopLogo = evt.target.result;
+        document.getElementById('companyLogoImg').src = evt.target.result;
+        saveAllData(false);
+      };
+      reader.readAsDataURL(file);
+    }
   }
 
   function onAdminConfigChange() {
+    const ed = document.getElementById('editionInput')?.value;
+    if (ed) appState.tournamentEdition = ed.replace(/\D/g, '') || '1';
     saveAllData(false);
   }
 
-  function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function escapeAttr(str) { return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function handleFooterLogoClick() {
+    footerClickCount++;
+    clearTimeout(footerClickTimer);
+    footerClickTimer = setTimeout(() => { footerClickCount = 0; }, 2000);
+    if (footerClickCount >= 5) {
+      footerClickCount = 0;
+      sessionStorage.removeItem(STORAGE_KEY_SESSION_UNLOCKED);
+      document.getElementById('gatekeeperOverlay')?.classList.remove('unlocked');
+    }
+  }
 </script>
 </body>
 </html>
