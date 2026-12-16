@@ -672,14 +672,9 @@
   <div id="editable-content">
     <div class="header">
       <div class="brand-section">
-        <div class="logo-wrapper">
-          <svg class="company-logo" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="6" style="width:48px; height:48px;">
-            <circle cx="50" cy="36" r="18" fill="rgba(52,211,153,0.3)"/>
-            <path d="M32 44 L16 80 L84 80 L68 44 Z" fill="rgba(255,255,255,0.2)"/>
-            <line x1="50" y1="36" x2="50" y2="80"/>
-            <circle cx="50" cy="85" r="5" fill="#fde047"/>
-          </svg>
-        </div>
+        <label for="logoFileInput" class="logo-wrapper" title="点击更换Logo" style="cursor:pointer;">
+          <img id="companyLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18' fill='rgba(52,211,153,0.3)'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.2)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='5' fill='%23fde047'/></svg>" style="max-height:56px; max-width:200px; object-fit:contain;">
+        </label>
         <div class="company-name" id="brandName">球个乐羽毛球</div>
         <div class="company-slogan" id="brandSlogan">⚡ 挥拍充气 · 上班发力</div>
       </div>
@@ -1567,10 +1562,37 @@
     }
 
     const p = availablePresets[selectedPresetIndex] || availablePresets[0];
-    if (summaryEl) {
-      summaryEl.innerHTML = `已就绪 <strong>${names.length}</strong> 位选手 · 采用【${p.name}】模式 · 每人打满约 <strong>${p.perPerson}</strong> 场（严格均等）。`;
-    }
+  if (summaryEl) {
+    summaryEl.innerHTML = `已就绪 <strong>${names.length}</strong> 位选手 · 采用【${p.name}】模式 · 每人打满约 <strong>${p.perPerson}</strong> 场（严格均等）。`;
   }
+}
+
+function fillDemoRoster(num) {
+  let demoList = [];
+  if (num === 7) demoList = ['学伟', '小太阳', '鹏', '玉战玉勇', 'JJ', '晓欣', '少文'];
+  else demoList = ['少文', '晓欣', '鹏', 'Y', '学伟', '小太阳', '玉战玉勇', 'JJ', 'Soda', '兔子', '阿达'];
+
+  const inputEl = document.getElementById('smartRosterInput');
+  if (inputEl) {
+    inputEl.value = demoList.slice(0, num).join('\n');
+    previewSmartSchedule();
+  }
+}
+
+function handleLogoUpload(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.getElementById('companyLogoImg');
+      if (img) img.src = e.target.result;
+      appState.customTopLogo = e.target.result;
+      saveAllData(false);
+    };
+    reader.readAsDataURL(file);
+  }
+  event.target.value = '';
+}
 
   function applySmartSchedule() {
     if (!currentSmartRoster || currentSmartRoster.length < 4) {
